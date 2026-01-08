@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENEM TUDO - Plataforma Completa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+        }
+        
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-50px); opacity: 0; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .pulse-animation {
+            animation: pulse 0.5s ease-in-out;
+        }
+        
+        .float-up {
+            animation: floatUp 1s ease-out forwards;
+        }
+        
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Cores por matéria */
+        .subject-math { background: linear-gradient(135deg, #3B82F6, #1D4ED8); }
+        .subject-physics { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+        .subject-chemistry { background: linear-gradient(135deg, #EC4899, #DB2777); }
+        .subject-biology { background: linear-gradient(135deg, #10B981, #059669); }
+        .subject-history { background: linear-gradient(135deg, #F59E0B, #D97706); }
+        .subject-geography { background: linear-gradient(135deg, #84CC16, #65A30D); }
+        .subject-philosophy { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+        .subject-sociology { background: linear-gradient(135deg, #F97316, #EA580C); }
+        .subject-portuguese { background: linear-gradient(135deg, #EF4444, #DC2626); }
+        .subject-literature { background: linear-gradient(135deg, #14B8A6, #0D9488); }
+        .subject-english { background: linear-gradient(135deg, #06B6D4, #0891B2); }
+        .subject-arts { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+        
+        /* Progresso */
+        .progress-ring {
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        .progress-ring-circle {
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        
+        /* Cards */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .sidebar.open {
+            transform: translateX(0);
+        }
+        
+        /* Overlay */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Questões */
+        .question-option.correct {
+            background-color: #D1FAE5;
+            border-color: #10B981;
+            border-width: 2px;
+        }
+        
+        .question-option.incorrect {
+            background-color: #FEE2E2;
+            border-color: #EF4444;
+            border-width: 2px;
+        }
+        
+        .question-option.selected {
+            border-width: 2px;
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+        }
+        
+        /* Animações de pontos */
+        .points-animation {
+            position: fixed;
+            z-index: 1000;
+            font-weight: bold;
+            font-size: 1.5rem;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+        }
+        
+        /* Modal */
+        .modal-content {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        /* Loader */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3B82F6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen">
+    <!-- Overlay para modal -->
+    <div id="overlay" class="overlay"></div>
+    
+    <!-- Modal de Boas-vindas -->
+    <div id="welcomeModal" class="fixed inset-0 flex items-center justify-center z-50 fade-in" style="display: flex;">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-graduation-cap text-white text-3xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900">Bem-vindo ao ENEM TUDO!</h2>
+                <p class="text-gray-600 mt-2">Sua jornada para a universidade começa aqui</p>
+            </div>
+            
+            <div class="mb-6">
+                <input type="text" id="userNameInput" 
+                       class="w-full p-4 border-2 border-blue-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none text-lg"
+                       placeholder="Digite seu nome completo" value="Estudante ENEM">
+                <p class="text-sm text-gray-500 mt-2">Seu progresso será salvo automaticamente</p>
+            </div>
+            
+            <div class="mb-6">
+                <label class="block text-gray-700 mb-2 font-medium">Meta de Pontuação ENEM</label>
+                <select id="userGoal" class="w-full p-4 border-2 border-blue-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none text-lg">
+                    <option value="700">700+ pontos</option>
+                    <option value="750">750+ pontos</option>
+                    <option value="800" selected>800+ pontos</option>
+                    <option value="850">850+ pontos</option>
+                </select>
+            </div>
+            
+            <button id="startBtn" 
+                    class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-4 px-6 rounded-xl transition duration-300 text-lg shadow-lg">
+                <i class="fas fa-rocket mr-2"></i> Iniciar Jornada!
+            </button>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar fixed top-0 left-0 h-full bg-white shadow-xl z-50 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white text-xl"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-blue-900">ENEM <span class="text-green-500">TUDO</span></h2>
+                </div>
+                <button id="closeSidebar" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Perfil do Usuário -->
+            <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl p-4 mb-6 text-white">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                        <span id="userInitial" class="text-blue-600 font-bold text-lg">E</span>
+                    </div>
+                    <div>
+                        <h3 id="sidebarUserName" class="font-bold">Estudante ENEM</h3>
+                        <p class="text-sm opacity-90" id="sidebarUserGoal">Meta: 800+ pontos</p>
+                    </div>
+                </div>
+                <div class="mt-3 flex justify-between text-sm">
+                    <div>
+                        <div class="font-bold" id="sidebarPoints">0</div>
+                        <div class="opacity-90">Pontos XP</div>
+                    </div>
+                    <div>
+                        <div class="font-bold" id="sidebarLevel">1</div>
+                        <div class="opacity-90">Nível</div>
+                    </div>
+                    <div>
+                        <div class="font-bold" id="sidebarStreak">0</div>
+                        <div class="opacity-90">Dias</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Menu -->
+            <nav class="space-y-2">
+                <a href="#dashboard" class="sidebar-menu-item active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#cronograma" class="sidebar-menu-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Cronograma</span>
+                </a>
+                <a href="#materias" class="sidebar-menu-item">
+                    <i class="fas fa-book"></i>
+                    <span>Matérias</span>
+                    <span class="ml-auto bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">12</span>
+                </a>
+                <a href="#questoes" class="sidebar-menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Banco de Questões</span>
+                    <span class="ml-auto bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full" id="sidebarQuestionCount">2.400</span>
+                </a>
+                <a href="#simulados" class="sidebar-menu-item">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Simulados</span>
+                </a>
+                <a href="#redacao" class="sidebar-menu-item">
+                    <i class="fas fa-pen-fancy"></i>
+                    <span>Redação</span>
+                </a>
+                <a href="#revisao" class="sidebar-menu-item">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>Revisão Espaçada</span>
+                </a>
+                <a href="#notaenem" class="sidebar-menu-item">
+                    <i class="fas fa-calculator"></i>
+                    <span>Calculadora ENEM</span>
+                </a>
+            </nav>
+            
+            <!-- Progresso Geral -->
+            <div class="mt-8 p-4 bg-gray-50 rounded-xl">
+                <h4 class="font-bold text-gray-900 mb-3">Progresso Geral</h4>
+                <div class="flex items-center justify-center mb-3">
+                    <div class="relative w-24 h-24">
+                        <svg class="w-full h-full" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#E5E7EB" stroke-width="10"/>
+                            <circle id="sidebarProgressCircle" cx="50" cy="50" r="45" fill="none" 
+                                    stroke="#3B82F6" stroke-width="10" stroke-linecap="round"
+                                    stroke-dasharray="283" stroke-dashoffset="283"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span id="sidebarProgressText" class="text-2xl font-bold text-gray-900">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-600" id="sidebarProgressMessage">Comece a responder questões!</p>
+            </div>
+            
+            <!-- Conquistas -->
+            <div class="mt-6 p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl border border-yellow-200">
+                <h4 class="font-bold text-gray-900 mb-2">Conquista do Dia</h4>
+                <div class="flex items-center">
+                    <i class="fas fa-medal text-yellow-500 text-xl mr-3"></i>
+                    <div>
+                        <p class="text-sm font-medium">Primeiros Passos</p>
+                        <p class="text-xs text-gray-600">Responda sua primeira questão</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Logout -->
+            <button id="resetBtn" class="w-full mt-8 p-3 bg-red-50 text-red-600 rounded-xl hover:bg-red-100 transition duration-300">
+                <i class="fas fa-redo mr-2"></i> Reiniciar Progresso
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="min-h-screen">
+        <!-- Top Bar -->
+        <header class="bg-white shadow-md sticky top-0 z-30">
+            <div class="container mx-auto px-4 py-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <button id="menuBtn" class="text-gray-700 hover:text-blue-600">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                        <h1 class="text-xl font-bold text-blue-900 hidden md:block">ENEM <span class="text-green-500">TUDO</span></h1>
+                    </div>
+                    
+                    <div class="flex items-center space-x-6">
+                        <!-- Streak -->
+                        <div class="hidden md:flex items-center bg-orange-50 px-3 py-1 rounded-full">
+                            <i class="fas fa-fire text-orange-500 mr-2"></i>
+                            <span class="font-bold text-orange-700" id="topBarStreak">0</span>
+                            <span class="text-orange-600 ml-1">dias</span>
+                        </div>
+                        
+                        <!-- XP Points -->
+                        <div class="hidden md:flex items-center bg-blue-50 px-3 py-1 rounded-full">
+                            <i class="fas fa-star text-yellow-500 mr-2"></i>
+                            <span class="font-bold text-blue-700" id="topBarPoints">0</span>
+                            <span class="text-blue-600 ml-1">XP</span>
+                        </div>
+                        
+                        <!-- Nível -->
+                        <div class="hidden md:flex items-center bg-purple-50 px-3 py-1 rounded-full">
+                            <i class="fas fa-trophy text-purple-500 mr-2"></i>
+                            <span class="font-bold text-purple-700">Nível</span>
+                            <span class="text-purple-600 ml-1" id="topBarLevel">1</span>
+                        </div>
+                        
+                        <!-- Notificações -->
+                        <div class="relative group">
+                            <button class="text-gray-600 hover:text-blue-600 relative">
+                                <i class="fas fa-bell text-xl"></i>
+                                <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center" id="notificationCount">0</span>
+                            </button>
+                            <div class="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-2xl p-4 hidden group-hover:block z-30">
+                                <h4 class="font-bold mb-3">Notificações</h4>
+                                <div class="space-y-3" id="notificationList">
+                                    <div class="text-center py-4 text-gray-500">
+                                        <i class="fas fa-bell-slash text-2xl mb-2"></i>
+                                        <p>Nenhuma notificação</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Avatar -->
+                        <div id="userAvatar" class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center cursor-pointer hover:opacity-90 transition duration-300">
+                            <span class="text-white font-bold">E</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="py-8 fade-in">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900" id="greeting">Olá, Estudante!</h2>
+                        <p class="text-gray-600" id="dashboardDate">Você tem <span class="font-bold text-blue-600" id="totalQuestionsAvailable">2.400</span> questões para conquistar!</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-xl shadow-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-bolt text-yellow-300 mr-2"></i>
+                                <p class="text-sm">Experiência: <span class="font-bold text-xl" id="totalPoints">0</span> XP</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Questões Respondidas -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-500 text-sm">Questões Respondidas</p>
+                                <h3 class="text-3xl font-bold mt-2" id="statsQuestions">0</h3>
+                                <p class="text-sm text-gray-500 mt-1">de 2.400 total</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-lg">
+                                <i class="fas fa-check-circle text-blue-600 text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-600">Progresso</span>
+                                <span class="font-bold" id="questionsPercent">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="questionsProgress" class="bg-blue-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Média de Acertos -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-500 text-sm">Média de Acertos</p>
+                                <h3 class="text-3xl font-bold mt-2" id="statsAccuracy">0%</h3>
+                                <p class="text-sm text-gray-500 mt-1" id="accuracyTrend">Comece a praticar!</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-lg">
+                                <i class="fas fa-chart-line text-green-600 text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-600">Meta: 80%</span>
+                                <span class="font-bold" id="accuracyToGoal">80% restante</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="accuracyProgress" class="bg-green-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nota TRI Estimada -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-500 text-sm">Nota TRI Estimada</p>
+                                <h3 class="text-3xl font-bold mt-2" id="statsScore">450</h3>
+                                <p class="text-sm text-gray-500 mt-1">Baseada em seu desempenho</p>
+                            </div>
+                            <div class="bg-purple-100 p-3 rounded-lg">
+                                <i class="fas fa-star text-purple-600 text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-600">Meta: <span id="userGoalScore">800</span></span>
+                                <span class="font-bold" id="scoreToGoal">350 pontos</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="scoreProgress" class="bg-purple-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nível e XP -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-500 text-sm">Nível e Experiência</p>
+                                <h3 class="text-3xl font-bold mt-2" id="statsLevel">1</h3>
+                                <p class="text-sm text-gray-500 mt-1" id="statsLevelName">Iniciante</p>
+                            </div>
+                            <div class="bg-yellow-100 p-3 rounded-lg">
+                                <i class="fas fa-trophy text-yellow-600 text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-600">XP: <span id="currentXP">0</span>/<span id="nextLevelXP">100</span></span>
+                                <span class="font-bold" id="levelProgressPercent">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="levelProgress" class="bg-yellow-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Progress Charts e Nota ENEM -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Gráfico de Progresso -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl shadow-lg p-6 h-full">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold">Progresso por Área do Conhecimento</h3>
+                                <button id="refreshChart" class="text-blue-600 hover:text-blue-800">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                            <div class="h-64">
+                                <canvas id="progressChart"></canvas>
+                            </div>
+                            <div class="mt-4 grid grid-cols-5 gap-4 text-center">
+                                <div>
+                                    <div class="font-bold text-blue-600" id="chartMath">0%</div>
+                                    <div class="text-sm text-gray-600">Matemática</div>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-purple-600" id="chartNature">0%</div>
+                                    <div class="text-sm text-gray-600">Natureza</div>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-green-600" id="chartHuman">0%</div>
+                                    <div class="text-sm text-gray-600">Humanas</div>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-red-600" id="chartLanguage">0%</div>
+                                    <div class="text-sm text-gray-600">Linguagens</div>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-yellow-600" id="chartWriting">0%</div>
+                                    <div class="text-sm text-gray-600">Redação</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Calculadora ENEM -->
+                    <div>
+                        <div class="bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl shadow-lg p-6 h-full text-white">
+                            <h3 class="text-xl font-bold mb-6">Calculadora ENEM</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm opacity-90 mb-2">Matemática</label>
+                                    <input type="range" min="0" max="1000" value="450" class="w-full h-2 bg-white bg-opacity-20 rounded-lg appearance-none cursor-pointer slider" id="mathScore">
+                                    <div class="flex justify-between text-sm mt-1">
+                                        <span id="mathValue">450</span>
+                                        <span>pontos</span>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm opacity-90 mb-2">Natureza</label>
+                                    <input type="range" min="0" max="1000" value="450" class="w-full h-2 bg-white bg-opacity-20 rounded-lg appearance-none cursor-pointer slider" id="natureScore">
+                                    <div class="flex justify-between text-sm mt-1">
+                                        <span id="natureValue">450</span>
+                                        <span>pontos</span>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm opacity-90 mb-2">Humanas</label>
+                                    <input type="range" min="0" max="1000" value="450" class="w-full h-2 bg-white bg-opacity-20 rounded-lg appearance-none cursor-pointer slider" id="humanScore">
+                                    <div class="flex justify-between text-sm mt-1">
+                                        <span id="humanValue">450</span>
+                                        <span>pontos</span>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm opacity-90 mb-2">Linguagens</label>
+                                    <input type="range" min="0" max="1000" value="450" class="w-full h-2 bg-white bg-opacity-20 rounded-lg appearance-none cursor-pointer slider" id="languageScore">
+                                    <div class="flex justify-between text-sm mt-1">
+                                        <span id="languageValue">450</span>
+                                        <span>pontos</span>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm opacity-90 mb-2">Redação</label>
+                                    <input type="range" min="0" max="1000" value="450" class="w-full h-2 bg-white bg-opacity-20 rounded-lg appearance-none cursor-pointer slider" id="writingScore">
+                                    <div class="flex justify-between text-sm mt-1">
+                                        <span id="writingValue">450</span>
+                                        <span>pontos</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="pt-4 border-t border-white border-opacity-20">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-bold">Média Geral:</span>
+                                        <span class="text-2xl font-bold" id="averageScore">450</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-sm">
+                                        <span class="opacity-90">Sua meta:</span>
+                                        <span class="font-bold" id="userGoalDisplay">800</span>
+                                    </div>
+                                    <button id="calculateEnem" class="w-full mt-4 bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-6 rounded-xl transition duration-300">
+                                        <i class="fas fa-calculator mr-2"></i> Calcular Nota Final
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Daily Challenge -->
+                <div class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl shadow-lg p-6 text-white mb-8">
+                    <div class="flex flex-col md:flex-row justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Desafio Diário</h3>
+                            <p class="opacity-90">Complete 10 questões para ganhar bônus de XP e manter sua sequência!</p>
+                        </div>
+                        <div class="mt-4 md:mt-0">
+                            <div class="flex items-center space-x-6">
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold" id="dailyGoalCurrent">0</div>
+                                    <div class="text-sm opacity-90">de 10</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold" id="dailyStreak">0</div>
+                                    <div class="text-sm opacity-90">dias seguidos</div>
+                                </div>
+                                <button id="startDailyChallenge" class="bg-white text-green-600 hover:bg-gray-100 font-bold py-3 px-6 rounded-xl transition duration-300">
+                                    <i class="fas fa-play mr-2"></i> Iniciar Desafio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <div class="flex items-center justify-between text-sm mb-2">
+                            <span>Progresso do Desafio</span>
+                            <span id="dailyGoalPercent">0%</span>
+                        </div>
+                        <div class="w-full bg-white bg-opacity-20 rounded-full h-3">
+                            <div id="dailyGoalBar" class="bg-white h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div class="mt-2 text-sm opacity-90" id="dailyReward">
+                            Recompensa: <span class="font-bold">+50 XP</span> e <span class="font-bold">+1 dia de sequência</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banco de Questões -->
+        <section id="questoes" class="py-8 bg-gray-100 fade-in">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900">Banco de Questões ENEM</h2>
+                        <p class="text-gray-600"><span class="font-bold text-blue-600" id="totalQuestionsHeader">2.400</span> questões (200 por matéria)</p>
+                    </div>
+                    <div class="flex space-x-4 mt-4 md:mt-0">
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-xl">
+                            <p class="text-sm">Total: <span class="font-bold text-xl" id="totalQuestionsCount">2.400</span></p>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-3 rounded-xl">
+                            <p class="text-sm">Respondidas: <span class="font-bold text-xl" id="answeredQuestionsCount">0</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white rounded-xl p-4 text-center">
+                        <div class="text-2xl font-bold text-blue-600" id="quickTotal">0</div>
+                        <div class="text-sm text-gray-600">Respondidas Hoje</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 text-center">
+                        <div class="text-2xl font-bold text-green-600" id="quickCorrect">0</div>
+                        <div class="text-sm text-gray-600">Acertos Hoje</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 text-center">
+                        <div class="text-2xl font-bold text-red-600" id="quickWrong">0</div>
+                        <div class="text-sm text-gray-600">Erros Hoje</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 text-center">
+                        <div class="text-2xl font-bold text-purple-600" id="quickAccuracy">0%</div>
+                        <div class="text-sm text-gray-600">Taxa de Acerto</div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    <!-- Filtros -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl shadow-lg p-6 sticky top-6">
+                            <h3 class="text-xl font-bold mb-6">Filtrar Questões</h3>
+                            
+                            <div class="space-y-6">
+                                <!-- Matéria -->
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-medium">Matéria</label>
+                                    <select id="filterSubject" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-300">
+                                        <option value="all">Todas as Matérias (2.400)</option>
+                                        <option value="math">Matemática (200)</option>
+                                        <option value="physics">Física (200)</option>
+                                        <option value="chemistry">Química (200)</option>
+                                        <option value="biology">Biologia (200)</option>
+                                        <option value="history">História (200)</option>
+                                        <option value="geography">Geografia (200)</option>
+                                        <option value="philosophy">Filosofia (200)</option>
+                                        <option value="sociology">Sociologia (200)</option>
+                                        <option value="portuguese">Português (200)</option>
+                                        <option value="literature">Literatura (200)</option>
+                                        <option value="english">Inglês (200)</option>
+                                        <option value="arts">Artes (200)</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Dificuldade -->
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-medium">Dificuldade</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center cursor-pointer">
+                                            <input type="checkbox" class="mr-3 w-5 h-5 text-blue-600 rounded focus:ring-blue-500 filter-difficulty" value="easy" checked>
+                                            <span>Fácil</span>
+                                            <span class="ml-auto text-gray-500 text-sm" id="countEasy">600</span>
+                                        </label>
+                                        <label class="flex items-center cursor-pointer">
+                                            <input type="checkbox" class="mr-3 w-5 h-5 text-blue-600 rounded focus:ring-blue-500 filter-difficulty" value="medium" checked>
+                                            <span>Médio</span>
+                                            <span class="ml-auto text-gray-500 text-sm" id="countMedium">1.200</span>
+                                        </label>
+                                        <label class="flex items-center cursor-pointer">
+                                            <input type="checkbox" class="mr-3 w-5 h-5 text-blue-600 rounded focus:ring-blue-500 filter-difficulty" value="hard" checked>
+                                            <span>Difícil</span>
+                                            <span class="ml-auto text-gray-500 text-sm" id="countHard">600</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Ano -->
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-medium">Ano do ENEM</label>
+                                    <select id="filterYear" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-300">
+                                        <option value="all">Todos os Anos</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                        <option value="2020">2020</option>
+                                        <option value="2019">2019</option>
+                                        <option value="2018">2018</option>
+                                        <option value="2017">2017</option>
+                                        <option value="2016">2016</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Status -->
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-medium">Status</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center cursor-pointer">
+                                            <input type="checkbox" class="mr-3 w-5 h-5 text-blue-600 rounded focus:ring-blue-500 filter-status" value="unanswered" checked>
+                                            <span>Não Respondidas</span>
+                                        </label>
+                                        <label class="flex items-center cursor-pointer">
+                                            <input type="checkbox" class="mr-3 w-5 h-5 text-blue-600 rounded focus:ring-blue-500 filter-status" value="correct">
+                                            <span>Acertadas</span>
+                                        </label>
+                                        <label class="flex items-center cursor-pointer">
+                                            <input type="checkbox" class="mr-3 w-5 h-5 text-blue-600 rounded focus:ring-blue-500 filter-status" value="incorrect">
+                                            <span>Erradas</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Botões -->
+                                <div class="space-y-3">
+                                    <button id="applyFilters" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                                        <i class="fas fa-filter mr-2"></i> Aplicar Filtros
+                                    </button>
+                                    <button id="randomQuestion" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                                        <i class="fas fa-random mr-2"></i> Questão Aleatória
+                                    </button>
+                                    <button id="generateSimulated" class="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                                        <i class="fas fa-clipboard-list mr-2"></i> Gerar Simulado
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Estatísticas da Matéria -->
+                            <div class="mt-8 pt-6 border-t border-gray-200">
+                                <h4 class="font-bold text-gray-900 mb-3" id="subjectStatsTitle">Estatísticas Gerais</h4>
+                                <div class="space-y-3" id="subjectStats">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Total:</span>
+                                        <span class="font-bold">0</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Acertos:</span>
+                                        <span class="font-bold text-green-600">0</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Erros:</span>
+                                        <span class="font-bold text-red-600">0</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Taxa:</span>
+                                        <span class="font-bold">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lista de Questões -->
+                    <div class="lg:col-span-3">
+                        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                                <div>
+                                    <h3 class="text-xl font-bold" id="questionsTitle">Questões para Praticar</h3>
+                                    <p class="text-gray-600 mt-1" id="questionsSubtitle">Selecione uma questão para começar</p>
+                                </div>
+                                <div class="flex items-center space-x-4 mt-2 md:mt-0">
+                                    <div class="bg-blue-50 px-4 py-2 rounded-lg">
+                                        <span class="text-blue-700 font-medium" id="showingCount">0 questões</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="flex bg-gray-100 rounded-lg p-1">
+                                            <button class="mode-btn active px-3 py-1 rounded-md bg-white shadow-sm" data-mode="practice">Prática</button>
+                                            <button class="mode-btn px-3 py-1 rounded-md" data-mode="timed">Cronometrado</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Questão Atual -->
+                            <div id="currentQuestion" class="mb-8">
+                                <div class="text-center py-12">
+                                    <i class="fas fa-question-circle text-gray-300 text-6xl mb-4"></i>
+                                    <h3 class="text-xl font-bold text-gray-700 mb-2">Nenhuma questão selecionada</h3>
+                                    <p class="text-gray-500">Selecione uma questão da lista ou clique em "Questão Aleatória"</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Lista de Questões -->
+                            <div id="questionsList" class="space-y-4">
+                                <!-- Questões serão carregadas dinamicamente -->
+                            </div>
+                            
+                            <!-- Controles -->
+                            <div class="mt-8 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+                                <div class="text-sm text-gray-600">
+                                    <span id="pageInfo">Página 1 de 1</span>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button id="prevPage" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <button id="nextPage" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-lg transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Estatísticas Detalhadas -->
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <h3 class="text-xl font-bold mb-6">Desempenho por Matéria</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                                <!-- Estatísticas por matéria serão carregadas dinamicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-8">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">ENEM <span class="text-green-400">TUDO</span></h3>
+                        <p class="text-gray-400">A plataforma definitiva para sua aprovação no ENEM.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">Matérias</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white transition duration-300">Matemática</a></li>
+                            <li><a href="#" class="hover:text-white transition duration-300">Ciências da Natureza</a></li>
+                            <li><a href="#" class="hover:text-white transition duration-300">Ciências Humanas</a></li>
+                            <li><a href="#" class="hover:text-white transition duration-300">Linguagens</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">Recursos</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white transition duration-300">2.400 Questões</a></li>
+                            <li><a href="#" class="hover:text-white transition duration-300">Simulados</a></li>
+                            <li><a href="#" class="hover:text-white transition duration-300">Calculadora ENEM</a></li>
+                            <li><a href="#" class="hover:text-white transition duration-300">Cronograma Inteligente</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">Contato</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                                <i class="fab fa-youtube text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                                <i class="fab fa-tiktok text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                    <p>© 2024 ENEM TUDO. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Sistema de Armazenamento Local -->
+    <script>
+        // ============================================
+        // BANCO DE DADOS DE QUESTÕES - 200 POR MATÉRIA
+        // ============================================
+        const QUESTION_DATABASE = {
+            // Total: 2.400 questões (200 × 12 matérias)
+            subjects: {
+                math: {
+                    name: "Matemática",
+                    color: "blue",
+                    icon: "fas fa-calculator",
+                    totalQuestions: 200,
+                    questions: Array.from({length: 200}, (_, i) => ({
+                        id: `math_${i+1}`,
+                        text: `Matemática Questão ${i+1}: ${getMathQuestionText(i)}`,
+                        options: getMathOptions(i),
+                        correct: Math.floor(Math.random() * 4),
+                        difficulty: i < 80 ? 'easy' : i < 160 ? 'medium' : 'hard',
+                        year: getRandomYear(),
+                        topic: getMathTopic(i),
+                        explanation: `Explicação detalhada da questão de matemática ${i+1}.`,
+                        points: i < 80 ? 10 : i < 160 ? 15 : 20
+                    }))
+                },
+                physics: {
+                    name: "Física",
+                    color: "purple",
+                    icon: "fas fa-atom",
+                    totalQuestions: 200,
+                    questions: Array.from({length: 200}, (_, i) => ({
+                        id: `physics_${i+1}`,
+                        text: `Física Questão ${i+1}: ${getPhysicsQuestionText(i)}`,
+                        options: getPhysicsOptions(i),
+                        correct: Math.floor(Math.random() * 4),
+                        difficulty: i < 80 ? 'easy' : i < 160 ? 'medium' : 'hard',
+                        year: getRandomYear(),
+                        topic: getPhysicsTopic(i),
+                        explanation: `Explicação detalhada da questão de física ${i+1}.`,
+                        points: i < 80 ? 10 : i < 160 ? 15 : 20
+                    }))
+                },
+                chemistry: {
+                    name: "Química",
+                    color: "pink",
+                    icon: "fas fa-vial",
+                    totalQuestions: 200,
+                    questions: Array.from({length: 200}, (_, i) => ({
+                        id: `chemistry_${i+1}`,
+                        text: `Química Questão ${i+1}: ${getChemistryQuestionText(i)}`,
+                        options: getChemistryOptions(i),
+                        correct: Math.floor(Math.random() * 4),
+                        difficulty: i < 80 ? 'easy' : i < 160 ? 'medium' : 'hard',
+                        year: getRandomYear(),
+                        topic: getChemistryTopic(i),
+                        explanation: `Explicação detalhada da questão de química ${i+1}.`,
+                        points: i < 80 ? 10 : i < 160 ? 15 : 20
+                    }))
+                },
+                biology: {
+                    name: "Biologia",
+                    color: "green",
+                    icon: "fas fa-dna",
+                    totalQuestions: 200,
+                    questions: Array.from({length: 200}, (_, i) => ({
+                        id: `biology_${i+1}`,
+                        text: `Biologia Questão ${i+1}: ${getBiologyQuestionText(i)}`,
+                        options: getBiologyOptions(i),
+                        correct: Math.floor(Math.random() * 4),
+                        difficulty: i < 80 ? 'easy' : i < 160 ? 'medium' : 'hard',
+                        year: getRandomYear(),
+                        topic: getBiologyTopic(i),
+                        explanation: `Explicação detalhada da questão de biologia ${i+1}.`,
+                        points: i < 80 ? 10 : i < 160 ? 15 : 20
+                    }))
+                },
+                history: {
+                    name: "História",
+                    color: "orange",
+                    icon: "fas fa-landmark",
+                    totalQuestions: 200,
+                    questions: Array.from({length: 200}, (_, i) => ({
+                        id: `history_${i+1}`,
+                        text: `História Questão ${i+1}: ${getHistoryQuestionText(i)}`,
+                        options: getHistoryOptions(i),
+                        correct: Math.floor(Math.random() * 4),
+                        difficulty: i < 80 ? 'easy' : i < 160 ? 'medium' : 'hard',
+                        year: getRandomYear(),
+                        topic: getHistoryTopic(i),
+                        explanation: `Explicação detalhada da questão de história ${i+1}.`,
+                        points: i < 80 ? 10 : i < 160 ? 15 : 20
+                    }))
+                },
+                geography: {
+                    name: "Geografia",
+                    color: "lime",
+                    icon: "fas fa-globe-americas",
+                    totalQuestions: 200,
+                    questions: Array.from({length: 200}, (_, i) => ({
+                        id: `geography_${i+1}`,
+                        text: `Geografia Questão ${i+1}: ${getGeographyQuestionText(i)}`,
+                        options: getGeographyOptions(i),
+                        correct: Math.floor(Math.random() * 4),
+                        difficulty: i < 80 ? 'easy' : i < 160 ? 'medium' : 'hard',
+                        year: getRandomYear(),
+                        topic: getGeographyTopic(i),
+                        explanation: `Explicação detalhada da questão de geografia ${i+1}.`,
+                        points: i < 80 ? 10 : i < 160 ? 15 : 20
+                    }))
+                },
+                philosophy: {
+                    name: "Filosofia",
+                    color: "indigo",
+                    icon: "fas fa-brain",
+                    totalQuestions: 200,
+                    questions: Array.from({length: 200}, (_, i) => ({
+                        id: `philosophy_${i+1}`,
+                        text: `Filosofia Questão ${i+1}: ${getPhilosophyQuestionText(i)}`,
+                        options: getPhilosophyOptions(i),
+                        correct: Math.floor(Math.random() * 4),
+                        difficulty: i < 80 ? 'easy' : i < 160 ? 'medium' : 'hard',
+                        year: getRandomYear(),
+                        topic: getPhilosophyTopic(i),
+                        explanation: `Explicação detalhada da questão de filosofia ${i+1}.`,
+                        points: i < 80 ? 10 : i < 160 ? 15 : 20
+                    }))
+                },
+                sociology: {
+                    name: "Sociologia",
+                    color: "orange",
+                    icon: "fas fa-users",
+                    totalQuestions: 200,
+                    questions: Array.from({length: 200}, (_, i) => ({
+                        id: `sociology_${i+1}`,
+                        text: `Sociologia Questão ${i+1}: ${getSociologyQuestionText(i)}`,
+                        options: getSociologyOptions(i),
+                        correct: Math.floor(Math.random() * 4),
+                        difficulty: i < 80 ? 'easy' : i < 160 ? 'medium' : 'hard',
+                        year: getRandomYear(),
+                        topic: getSociologyTopic(i),
+                        explanation: `Explicação detalhada da questão de sociologia ${i+1}.`,
+                        points: i < 80 ? 10 : i < 160 ? 15 : 20
+                    }))
+                },
+                portuguese: {
+                    name: "Português",
+                    color: "red",
+                    icon: "fas fa-book",
+                    totalQuestions: 200,
+                    questions: Array.from({length: 200}, (_, i) => ({
+                        id: `portuguese_${i+1}`,
+                        text: `Português Questão ${i+1}: ${getPortugueseQuestionText(i)}`,
+                        options: getPortugueseOptions(i),
+                        correct: Math.floor(Math.random() * 4),
+                        difficulty: i < 80 ? 'easy' : i < 160 ? 'medium' : 'hard',
+                        year: getRandomYear(),
+                        topic: getPortugueseTopic(i),
+                        explanation: `Explicação detalhada da questão de português ${i+1}.`,
+                        points: i < 80 ? 10 : i < 160 ? 15 : 20
+                    }))
+                },
+                literature: {
+                    name: "Literatura",
+                    color: "teal",
+                    icon: "fas fa-feather-alt",
+                    totalQuestions: 200,
+                    questions: Array.from({length: 200}, (_, i) => ({
+                        id: `literature_${i+1}`,
+                        text: `Literatura Questão ${i+1}: ${getLiteratureQuestionText(i)}`,
+                        options: getLiteratureOptions(i),
+                        correct: Math.floor(Math.random() * 4),
+                        difficulty: i < 80 ? 'easy' : i < 160 ? 'medium' : 'hard',
+                        year: getRandomYear(),
+                        topic: getLiteratureTopic(i),
+                        explanation: `Explicação detalhada da questão de literatura ${i+1}.`,
+                        points: i < 80 ? 10 : i < 160 ? 15 : 20
+                    }))
+                },
+                english: {
+                    name: "Inglês",
+                    color: "cyan",
+                    icon: "fas fa-language",
+                    totalQuestions: 200,
+                    questions: Array.from({length: 200}, (_, i) => ({
+                        id: `english_${i+1}`,
+                        text: `Inglês Questão ${i+1}: ${getEnglishQuestionText(i)}`,
+                        options: getEnglishOptions(i),
+                        correct: Math.floor(Math.random() * 4),
+                        difficulty: i < 80 ? 'easy' : i < 160 ? 'medium' : 'hard',
+                        year: getRandomYear(),
+                        topic: getEnglishTopic(i),
+                        explanation: `Explicação detalhada da questão de inglês ${i+1}.`,
+                        points: i < 80 ? 10 : i < 160 ? 15 : 20
+                    }))
+                },
+                arts: {
+                    name: "Artes",
+                    color: "purple",
+                    icon: "fas fa-palette",
+                    totalQuestions: 200,
+                    questions: Array.from({length: 200}, (_, i) => ({
+                        id: `arts_${i+1}`,
+                        text: `Artes Questão ${i+1}: ${getArtsQuestionText(i)}`,
+                        options: getArtsOptions(i),
+                        correct: Math.floor(Math.random() * 4),
+                        difficulty: i < 80 ? 'easy' : i < 160 ? 'medium' : 'hard',
+                        year: getRandomYear(),
+                        topic: getArtsTopic(i),
+                        explanation: `Explicação detalhada da questão de artes ${i+1}.`,
+                        points: i < 80 ? 10 : i < 160 ? 15 : 20
+                    }))
+                }
+            },
+            
+            // Funções auxiliares para gerar questões
+            getTotalQuestions() {
+                let total = 0;
+                for (const subject in this.subjects) {
+                    total += this.subjects[subject].totalQuestions;
+                }
+                return total;
+            },
+            
+            getQuestionsBySubject(subjectId, filters = {}) {
+                if (subjectId === 'all') {
+                    // Combinar todas as questões
+                    let allQuestions = [];
+                    for (const subject in this.subjects) {
+                        allQuestions = allQuestions.concat(this.subjects[subject].questions);
+                    }
+                    return this.filterQuestions(allQuestions, filters);
+                }
+                
+                if (this.subjects[subjectId]) {
+                    return this.filterQuestions(this.subjects[subjectId].questions, filters);
+                }
+                
+                return [];
+            },
+            
+            filterQuestions(questions, filters) {
+                return questions.filter(q => {
+                    // Filtro por dificuldade
+                    if (filters.difficulty && filters.difficulty.length > 0) {
+                        if (!filters.difficulty.includes(q.difficulty)) return false;
+                    }
+                    
+                    // Filtro por ano
+                    if (filters.year && filters.year !== 'all') {
+                        if (q.year !== filters.year) return false;
+                    }
+                    
+                    // Filtro por status (resposta do usuário)
+                    if (filters.status && filters.status.length > 0) {
+                        const userAnswer = app?.storage?.getUserAnswer(q.id);
+                        if (filters.status.includes('unanswered') && !userAnswer) return true;
+                        if (filters.status.includes('correct') && userAnswer?.isCorrect) return true;
+                        if (filters.status.includes('incorrect') && userAnswer && !userAnswer.isCorrect) return true;
+                        return false;
+                    }
+                    
+                    return true;
+                });
+            },
+            
+            getQuestionById(id) {
+                for (const subject in this.subjects) {
+                    const question = this.subjects[subject].questions.find(q => q.id === id);
+                    if (question) {
+                        return {
+                            ...question,
+                            subject: subject,
+                            subjectName: this.subjects[subject].name,
+                            color: this.subjects[subject].color,
+                            icon: this.subjects[subject].icon
+                        };
+                    }
+                }
+                return null;
+            }
+        };
+
+        // Funções para gerar textos de questões (exemplos)
+        function getMathQuestionText(index) {
+            const topics = [
+                "Cálculo de área de um triângulo",
+                "Resolução de equação do segundo grau",
+                "Probabilidade de eventos simples",
+                "Cálculo de juros compostos",
+                "Geometria analítica: distância entre pontos",
+                "Trigonometria no triângulo retângulo",
+                "Análise de gráficos de funções",
+                "Progressão aritmética e geométrica",
+                "Estatística: média, mediana e moda",
+                "Porcentagem e proporção"
+            ];
+            return topics[index % topics.length];
+        }
+
+        function getPhysicsQuestionText(index) {
+            const topics = [
+                "Cinemática: MRU e MRUV",
+                "Leis de Newton",
+                "Energia mecânica",
+                "Circuitos elétricos",
+                "Termodinâmica",
+                "Óptica geométrica",
+                "Ondas e acústica",
+                "Eletromagnetismo",
+                "Hidrostática",
+                "Quantidade de movimento"
+            ];
+            return topics[index % topics.length];
+        }
+
+        function getChemistryQuestionText(index) {
+            const topics = [
+                "Estequiometria",
+                "Soluções e concentrações",
+                "Termoquímica",
+                "Cinética química",
+                "Equilíbrio químico",
+                "Eletroquímica",
+                "Química orgânica",
+                "Funções orgânicas",
+                "Polímeros",
+                "Radioatividade"
+            ];
+            return topics[index % topics.length];
+        }
+
+        // Funções para opções (genéricas)
+        function getMathOptions(index) {
+            return [
+                `Alternativa A para questão ${index + 1}`,
+                `Alternativa B para questão ${index + 1}`,
+                `Alternativa C para questão ${index + 1}`,
+                `Alternativa D para questão ${index + 1}`
+            ];
+        }
+
+        function getPhysicsOptions(index) {
+            return [
+                `Opção A - Física ${index + 1}`,
+                `Opção B - Física ${index + 1}`,
+                `Opção C - Física ${index + 1}`,
+                `Opção D - Física ${index + 1}`
+            ];
+        }
+
+        // Funções para tópicos
+        function getMathTopic(index) {
+            const topics = ["Álgebra", "Geometria", "Funções", "Estatística", "Probabilidade"];
+            return topics[index % topics.length];
+        }
+
+        function getRandomYear() {
+            const years = ["2023", "2022", "2021", "2020", "2019", "2018"];
+            return years[Math.floor(Math.random() * years.length)];
+        }
+
+        // Sistema de Armazenamento e Estado
+        class ENEMStorage {
+            constructor() {
+                this.userData = this.loadUserData();
+                this.questionStats = this.loadQuestionStats();
+            }
+            
+            loadUserData() {
+                const saved = localStorage.getItem('enemUserData');
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+                
+                // Dados padrão - ZERADOS
+                return {
+                    name: 'Estudante ENEM',
+                    goal: 800,
+                    joined: new Date().toISOString(),
+                    lastActive: new Date().toISOString(),
+                    
+                    // Estatísticas ZERADAS
+                    stats: {
+                        totalQuestions: 0,
+                        correctAnswers: 0,
+                        wrongAnswers: 0,
+                        totalXP: 0,
+                        currentLevel: 1,
+                        currentXP: 0,
+                        streak: 0,
+                        lastStreakDate: null,
+                        dailyChallenge: {
+                            current: 0,
+                            total: 10,
+                            completed: false,
+                            date: null
+                        }
+                    },
+                    
+                    // Progresso ZERADO
+                    progress: {
+                        math: { answered: 0, correct: 0, score: 450 },
+                        physics: { answered: 0, correct: 0, score: 450 },
+                        chemistry: { answered: 0, correct: 0, score: 450 },
+                        biology: { answered: 0, correct: 0, score: 450 },
+                        history: { answered: 0, correct: 0, score: 450 },
+                        geography: { answered: 0, correct: 0, score: 450 },
+                        philosophy: { answered: 0, correct: 0, score: 450 },
+                        sociology: { answered: 0, correct: 0, score: 450 },
+                        portuguese: { answered: 0, correct: 0, score: 450 },
+                        literature: { answered: 0, correct: 0, score: 450 },
+                        english: { answered: 0, correct: 0, score: 450 },
+                        arts: { answered: 0, correct: 0, score: 450 }
+                    },
+                    
+                    // Histórico de questões respondidas
+                    answeredQuestions: {},
+                    
+                    // Estatísticas diárias
+                    dailyStats: {
+                        today: new Date().toDateString(),
+                        questionsToday: 0,
+                        correctToday: 0,
+                        wrongToday: 0,
+                        xpToday: 0
+                    }
+                };
+            }
+            
+            loadQuestionStats() {
+                const saved = localStorage.getItem('enemQuestionStats');
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+                
+                // Inicializar estatísticas para todas as questões
+                const stats = {};
+                for (const subject in QUESTION_DATABASE.subjects) {
+                    QUESTION_DATABASE.subjects[subject].questions.forEach(q => {
+                        stats[q.id] = {
+                            answered: false,
+            isCorrect: false,
+                            attempts: 0,
+                            lastAttempt: null
+                        };
+                    });
+                }
+                return stats;
+            }
+            
+            saveUserData() {
+                localStorage.setItem('enemUserData', JSON.stringify(this.userData));
+                localStorage.setItem('enemQuestionStats', JSON.stringify(this.questionStats));
+            }
+            
+            // Registrar resposta de questão
+            registerAnswer(questionId, selectedOption, isCorrect) {
+                const question = QUESTION_DATABASE.getQuestionById(questionId);
+                if (!question) return;
+                
+                const subject = question.subject;
+                const points = question.points;
+                
+                // Atualizar estatísticas da questão
+                if (!this.questionStats[questionId]) {
+                    this.questionStats[questionId] = {
+                        answered: true,
+                        isCorrect: isCorrect,
+                        attempts: 1,
+                        lastAttempt: new Date().toISOString()
+                    };
+                } else {
+                    this.questionStats[questionId].answered = true;
+                    this.questionStats[questionId].isCorrect = isCorrect;
+                    this.questionStats[questionId].attempts++;
+                    this.questionStats[questionId].lastAttempt = new Date().toISOString();
+                }
+                
+                // Atualizar estatísticas do usuário
+                this.userData.stats.totalQuestions++;
+                
+                if (isCorrect) {
+                    this.userData.stats.correctAnswers++;
+                    this.userData.progress[subject].correct++;
+                    
+                    // Adicionar XP
+                    let xpEarned = points;
+                    
+                    // Bônus por primeira resposta correta
+                    if (!this.userData.answeredQuestions[questionId]) {
+                        xpEarned *= 2;
+                    }
+                    
+                    // Bônus por dificuldade
+                    if (question.difficulty === 'hard') xpEarned += 10;
+                    else if (question.difficulty === 'medium') xpEarned += 5;
+                    
+                    this.userData.stats.totalXP += xpEarned;
+                    this.userData.stats.currentXP += xpEarned;
+                    this.userData.dailyStats.xpToday += xpEarned;
+                    this.userData.dailyStats.correctToday++;
+                } else {
+                    this.userData.stats.wrongAnswers++;
+                    this.userData.dailyStats.wrongToday++;
+                }
+                
+                this.userData.progress[subject].answered++;
+                this.userData.dailyStats.questionsToday++;
+                
+                // Registrar questão respondida
+                this.userData.answeredQuestions[questionId] = {
+                    selectedOption,
+                    isCorrect,
+                    timestamp: new Date().toISOString(),
+                    xpEarned: isCorrect ? points : 0
+                };
+                
+                // Atualizar última atividade
+                this.userData.lastActive = new Date().toISOString();
+                
+                // Verificar se pode subir de nível
+                this.checkLevelUp();
+                
+                // Verificar desafio diário
+                this.updateDailyChallenge();
+                
+                // Recalcular nota TRI estimada
+                this.calculateEstimatedScore();
+                
+                this.saveUserData();
+                
+                return {
+                    isCorrect,
+                    points: isCorrect ? points : 0,
+                    subject,
+                    question
+                };
+            }
+            
+            checkLevelUp() {
+                const xpForNextLevel = this.getXPForLevel(this.userData.stats.currentLevel);
+                if (this.userData.stats.currentXP >= xpForNextLevel) {
+                    this.userData.stats.currentXP -= xpForNextLevel;
+                    this.userData.stats.currentLevel++;
+                    return true;
+                }
+                return false;
+            }
+            
+            getXPForLevel(level) {
+                return 100 * Math.pow(1.5, level - 1);
+            }
+            
+            updateDailyChallenge() {
+                const today = new Date().toDateString();
+                
+                // Se for um novo dia, resetar o desafio
+                if (this.userData.stats.dailyChallenge.date !== today) {
+                    this.userData.stats.dailyChallenge = {
+                        current: 1,
+                        total: 10,
+                        completed: false,
+                        date: today
+                    };
+                    
+                    // Atualizar streak
+                    const yesterday = new Date();
+                    yesterday.setDate(yesterday.getDate() - 1);
+                    if (this.userData.stats.lastStreakDate === yesterday.toDateString()) {
+                        this.userData.stats.streak++;
+                    } else {
+                        this.userData.stats.streak = 1;
+                    }
+                    this.userData.stats.lastStreakDate = today;
+                } else {
+                    // Incrementar desafio atual
+                    if (!this.userData.stats.dailyChallenge.completed) {
+                        this.userData.stats.dailyChallenge.current++;
+                        if (this.userData.stats.dailyChallenge.current >= this.userData.stats.dailyChallenge.total) {
+                            this.userData.stats.dailyChallenge.completed = true;
+                            
+                            // Recompensa por completar desafio diário
+                            const streakBonus = this.userData.stats.streak * 10;
+                            const xpReward = 50 + streakBonus;
+                            this.userData.stats.totalXP += xpReward;
+                            this.userData.stats.currentXP += xpReward;
+                        }
+                    }
+                }
+            }
+            
+            calculateEstimatedScore() {
+                // Cálculo simplificado da nota TRI
+                for (const subject in this.userData.progress) {
+                    const progress = this.userData.progress[subject];
+                    if (progress.answered > 0) {
+                        const accuracy = progress.correct / progress.answered;
+                        
+                        // Nota base + ajuste por acurácia
+                        let score = 450 + (accuracy * 550);
+                        
+                        // Ajuste por número de questões respondidas
+                        const answeredRatio = Math.min(progress.answered / 50, 1);
+                        score = 450 + (score - 450) * answeredRatio;
+                        
+                        progress.score = Math.min(Math.round(score), 1000);
+                    }
+                }
+            }
+            
+            getOverallAccuracy() {
+                if (this.userData.stats.totalQuestions === 0) return 0;
+                return (this.userData.stats.correctAnswers / this.userData.stats.totalQuestions) * 100;
+            }
+            
+            getEstimatedOverallScore() {
+                let totalScore = 0;
+                let count = 0;
+                
+                for (const subject in this.userData.progress) {
+                    if (this.userData.progress[subject].answered > 0) {
+                        totalScore += this.userData.progress[subject].score;
+                        count++;
+                    }
+                }
+                
+                return count > 0 ? Math.round(totalScore / count) : 450;
+            }
+            
+            getProgressPercentage() {
+                const totalQuestions = QUESTION_DATABASE.getTotalQuestions();
+                return (this.userData.stats.totalQuestions / totalQuestions) * 100;
+            }
+            
+            getUserAnswer(questionId) {
+                if (this.userData.answeredQuestions[questionId]) {
+                    return {
+                        selectedOption: this.userData.answeredQuestions[questionId].selectedOption,
+                        isCorrect: this.userData.answeredQuestions[questionId].isCorrect
+                    };
+                }
+                return null;
+            }
+            
+            resetProgress() {
+                localStorage.removeItem('enemUserData');
+                localStorage.removeItem('enemQuestionStats');
+                this.userData = this.loadUserData();
+                this.questionStats = this.loadQuestionStats();
+                this.saveUserData();
+                return this.userData;
+            }
+        }
+
+        // Sistema Principal
+        class ENEMApp {
+            constructor() {
+                this.storage = new ENEMStorage();
+                this.currentUser = this.storage.userData;
+                this.currentQuestions = [];
+                this.currentPage = 1;
+                this.questionsPerPage = 10;
+                this.currentFilters = {
+                    subject: 'all',
+                    difficulty: ['easy', 'medium', 'hard'],
+                    year: 'all',
+                    status: ['unanswered']
+                };
+                this.chartInstance = null;
+                
+                this.init();
+            }
+            
+            init() {
+                this.setupUserInterface();
+                this.setupDate();
+                this.setupEventListeners();
+                this.loadDashboard();
+                this.loadQuestions();
+                this.updateQuestionCounts();
+            }
+            
+            setupUserInterface() {
+                // Atualizar nome do usuário
+                const userName = this.currentUser.name.split(' ')[0];
+                document.getElementById('topBarUserName').textContent = userName;
+                document.getElementById('sidebarUserName').textContent = this.currentUser.name;
+                document.getElementById('greeting').textContent = `Olá, ${userName}!`;
+                document.getElementById('sidebarUserGoal').textContent = `Meta: ${this.currentUser.goal}+ pontos`;
+                document.getElementById('userGoalDisplay').textContent = this.currentUser.goal;
+                document.getElementById('userGoalScore').textContent = this.currentUser.goal;
+                
+                // Inicial do usuário
+                const initial = userName.charAt(0).toUpperCase();
+                document.getElementById('userInitial').textContent = initial;
+                document.getElementById('userAvatar').innerHTML = `<span class="text-white font-bold">${initial}</span>`;
+                
+                // Fechar modal de boas-vindas
+                document.getElementById('welcomeModal').style.display = 'none';
+            }
+            
+            setupDate() {
+                const now = new Date();
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const dateStr = now.toLocaleDateString('pt-BR', options);
+                document.getElementById('dashboardDate').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+            }
+            
+            setupEventListeners() {
+                // Sidebar
+                document.getElementById('menuBtn').addEventListener('click', () => {
+                    document.getElementById('sidebar').classList.add('open');
+                    document.getElementById('overlay').classList.add('active');
+                });
+                
+                document.getElementById('closeSidebar').addEventListener('click', () => {
+                    document.getElementById('sidebar').classList.remove('open');
+                    document.getElementById('overlay').classList.remove('active');
+                });
+                
+                document.getElementById('overlay').addEventListener('click', () => {
+                    document.getElementById('sidebar').classList.remove('open');
+                    document.getElementById('overlay').classList.remove('active');
+                });
+                
+                // Modal de boas-vindas
+                document.getElementById('startBtn').addEventListener('click', () => {
+                    const name = document.getElementById('userNameInput').value.trim() || 'Estudante ENEM';
+                    const goal = parseInt(document.getElementById('userGoal').value);
+                    
+                    this.currentUser.name = name;
+                    this.currentUser.goal = goal;
+                    this.storage.saveUserData();
+                    
+                    document.getElementById('welcomeModal').style.display = 'none';
+                    this.setupUserInterface();
+                    this.loadDashboard();
+                });
+                
+                // Reset progress
+                document.getElementById('resetBtn').addEventListener('click', () => {
+                    if (confirm('Tem certeza que deseja reiniciar todo o seu progresso? Todos os dados serão perdidos.')) {
+                        this.storage.resetProgress();
+                        this.currentUser = this.storage.userData;
+                        location.reload();
+                    }
+                });
+                
+                // Filtros
+                document.getElementById('applyFilters').addEventListener('click', () => {
+                    this.applyFilters();
+                });
+                
+                document.getElementById('randomQuestion').addEventListener('click', () => {
+                    this.showRandomQuestion();
+                });
+                
+                // Questões
+                document.getElementById('prevPage').addEventListener('click', () => {
+                    if (this.currentPage > 1) {
+                        this.currentPage--;
+                        this.renderQuestionsList();
+                    }
+                });
+                
+                document.getElementById('nextPage').addEventListener('click', () => {
+                    const totalPages = Math.ceil(this.currentQuestions.length / this.questionsPerPage);
+                    if (this.currentPage < totalPages) {
+                        this.currentPage++;
+                        this.renderQuestionsList();
+                    }
+                });
+                
+                // Desafio diário
+                document.getElementById('startDailyChallenge').addEventListener('click', () => {
+                    this.showNotification('Desafio diário iniciado! Complete 10 questões para ganhar bônus.', 'info');
+                    this.applyFilters();
+                });
+                
+                // Calculadora ENEM
+                document.querySelectorAll('.slider').forEach(slider => {
+                    slider.addEventListener('input', (e) => {
+                        const value = e.target.value;
+                        const displayId = e.target.id.replace('Score', 'Value');
+                        document.getElementById(displayId).textContent = value;
+                        this.updateAverageScore();
+                    });
+                });
+                
+                document.getElementById('calculateEnem').addEventListener('click', () => {
+                    this.calculateEnemScore();
+                });
+                
+                // Atualizar gráfico
+                document.getElementById('refreshChart').addEventListener('click', () => {
+                    this.updateChart();
+                });
+                
+                // Navegação
+                document.querySelectorAll('.sidebar-menu-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = item.getAttribute('href');
+                        
+                        // Fechar sidebar
+                        document.getElementById('sidebar').classList.remove('open');
+                        document.getElementById('overlay').classList.remove('active');
+                        
+                        // Rolar para seção
+                        if (targetId && targetId !== '#') {
+                            const targetElement = document.querySelector(targetId);
+                            if (targetElement) {
+                                window.scrollTo({
+                                    top: targetElement.offsetTop - 80,
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }
+                    });
+                });
+            }
+            
+            loadDashboard() {
+                const stats = this.currentUser.stats;
+                const progress = this.currentUser.progress;
+                
+                // Atualizar estatísticas
+                document.getElementById('statsQuestions').textContent = stats.totalQuestions;
+                document.getElementById('answeredQuestionsCount').textContent = stats.totalQuestions;
+                document.getElementById('quickTotal').textContent = this.currentUser.dailyStats.questionsToday;
+                document.getElementById('quickCorrect').textContent = this.currentUser.dailyStats.correctToday;
+                document.getElementById('quickWrong').textContent = this.currentUser.dailyStats.wrongToday;
+                
+                const accuracy = this.storage.getOverallAccuracy();
+                document.getElementById('statsAccuracy').textContent = `${accuracy.toFixed(1)}%`;
+                document.getElementById('quickAccuracy').textContent = `${accuracy.toFixed(1)}%`;
+                document.getElementById('accuracyProgress').style.width = `${accuracy}%`;
+                document.getElementById('accuracyToGoal').textContent = `${(80 - accuracy).toFixed(1)}% restante`;
+                
+                const estimatedScore = this.storage.getEstimatedOverallScore();
+                document.getElementById('statsScore').textContent = estimatedScore;
+                const goalProgress = ((estimatedScore - 450) / (this.currentUser.goal - 450)) * 100;
+                document.getElementById('scoreProgress').style.width = `${Math.min(goalProgress, 100)}%`;
+                document.getElementById('scoreToGoal').textContent = `${this.currentUser.goal - estimatedScore} pontos`;
+                
+                // Nível e XP
+                document.getElementById('statsLevel').textContent = stats.currentLevel;
+                document.getElementById('topBarLevel').textContent = stats.currentLevel;
+                document.getElementById('sidebarLevel').textContent = stats.currentLevel;
+                
+                const levelNames = ['Iniciante', 'Aspirante', 'Estudante', 'Concurseiro', 'Mestre', 'Gênio'];
+                const levelName = levelNames[Math.min(stats.currentLevel - 1, levelNames.length - 1)];
+                document.getElementById('statsLevelName').textContent = levelName;
+                
+                const xpForNextLevel = this.storage.getXPForLevel(stats.currentLevel);
+                const levelProgress = (stats.currentXP / xpForNextLevel) * 100;
+                document.getElementById('levelProgress').style.width = `${levelProgress}%`;
+                document.getElementById('currentXP').textContent = Math.round(stats.currentXP);
+                document.getElementById('nextLevelXP').textContent = Math.round(xpForNextLevel);
+                document.getElementById('levelProgressPercent').textContent = `${levelProgress.toFixed(1)}%`;
+                
+                // Pontos e XP
+                document.getElementById('totalPoints').textContent = stats.totalXP;
+                document.getElementById('topBarPoints').textContent = stats.totalXP;
+                document.getElementById('sidebarPoints').textContent = stats.totalXP;
+                
+                // Streak
+                document.getElementById('dailyStreak').textContent = stats.streak;
+                document.getElementById('topBarStreak').textContent = stats.streak;
+                document.getElementById('sidebarStreak').textContent = stats.streak;
+                
+                // Progresso geral
+                const progressPercent = this.storage.getProgressPercentage();
+                document.getElementById('questionsProgress').style.width = `${progressPercent}%`;
+                document.getElementById('questionsPercent').textContent = `${progressPercent.toFixed(1)}%`;
+                document.getElementById('sidebarProgressCircle').style.strokeDashoffset = 283 - (283 * progressPercent / 100);
+                document.getElementById('sidebarProgressText').textContent = `${progressPercent.toFixed(1)}%`;
+                
+                if (stats.totalQuestions === 0) {
+                    document.getElementById('sidebarProgressMessage').textContent = 'Comece a responder questões!';
+                } else if (progressPercent < 25) {
+                    document.getElementById('sidebarProgressMessage').textContent = 'Bom começo! Continue assim!';
+                } else if (progressPercent < 50) {
+                    document.getElementById('sidebarProgressMessage').textContent = 'Você está no caminho certo!';
+                } else if (progressPercent < 75) {
+                    document.getElementById('sidebarProgressMessage').textContent = 'Ótimo progresso!';
+                } else {
+                    document.getElementById('sidebarProgressMessage').textContent = 'Excelente! Quase lá!';
+                }
+                
+                // Desafio diário
+                const daily = stats.dailyChallenge;
+                document.getElementById('dailyGoalCurrent').textContent = daily.current;
+                const dailyPercent = (daily.current / daily.total) * 100;
+                document.getElementById('dailyGoalBar').style.width = `${dailyPercent}%`;
+                document.getElementById('dailyGoalPercent').textContent = `${dailyPercent.toFixed(1)}%`;
+                
+                // Atualizar contagem de questões
+                const totalQuestions = QUESTION_DATABASE.getTotalQuestions();
+                document.getElementById('totalQuestionsCount').textContent = totalQuestions;
+                document.getElementById('totalQuestionsHeader').textContent = totalQuestions;
+                document.getElementById('totalQuestionsAvailable').textContent = totalQuestions;
+                document.getElementById('sidebarQuestionCount').textContent = totalQuestions;
+                
+                // Atualizar gráfico
+                this.updateChart();
+                
+                // Atualizar estatísticas por matéria
+                this.updateSubjectStats();
+            }
+            
+            updateChart() {
+                const ctx = document.getElementById('progressChart').getContext('2d');
+                
+                // Destruir gráfico anterior se existir
+                if (this.chartInstance) {
+                    this.chartInstance.destroy();
+                }
+                
+                const progress = this.currentUser.progress;
+                
+                // Preparar dados
+                const subjects = ['math', 'physics', 'chemistry', 'biology', 'history'];
+                const subjectNames = ['Matemática', 'Física', 'Química', 'Biologia', 'História'];
+                const colors = ['#3B82F6', '#8B5CF6', '#EC4899', '#10B981', '#F59E0B'];
+                
+                const accuracyData = subjects.map(subject => {
+                    const p = progress[subject];
+                    if (p.answered > 0) {
+                        return (p.correct / p.answered) * 100;
+                    }
+                    return 0;
+                });
+                
+                // Atualizar displays
+                document.getElementById('chartMath').textContent = `${accuracyData[0].toFixed(1)}%`;
+                document.getElementById('chartNature').textContent = `${((accuracyData[1] + accuracyData[2] + accuracyData[3]) / 3).toFixed(1)}%`;
+                document.getElementById('chartHuman').textContent = `${accuracyData[4].toFixed(1)}%`;
+                
+                this.chartInstance = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: subjectNames,
+                        datasets: [{
+                            label: 'Taxa de Acerto (%)',
+                            data: accuracyData,
+                            backgroundColor: colors,
+                            borderColor: colors.map(c => c.replace('0.8', '1')),
+                            borderWidth: 1,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return `Acerto: ${context.parsed.y.toFixed(1)}%`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                },
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            loadQuestions() {
+                this.applyFilters();
+            }
+            
+            applyFilters() {
+                // Coletar filtros
+                const subject = document.getElementById('filterSubject').value;
+                const year = document.getElementById('filterYear').value;
+                
+                const difficulty = [];
+                document.querySelectorAll('.filter-difficulty:checked').forEach(cb => {
+                    difficulty.push(cb.value);
+                });
+                
+                const status = [];
+                document.querySelectorAll('.filter-status:checked').forEach(cb => {
+                    status.push(cb.value);
+                });
+                
+                this.currentFilters = { subject, difficulty, year, status };
+                this.currentPage = 1;
+                
+                // Obter questões filtradas
+                this.currentQuestions = QUESTION_DATABASE.getQuestionsBySubject(subject, this.currentFilters);
+                
+                // Atualizar contagem
+                this.updateQuestionCounts();
+                
+                // Renderizar lista
+                this.renderQuestionsList();
+                
+                // Atualizar estatísticas da matéria
+                this.updateCurrentSubjectStats();
+            }
+            
+            updateQuestionCounts() {
+                // Contar questões por dificuldade
+                let easy = 0, medium = 0, hard = 0;
+                
+                for (const subject in QUESTION_DATABASE.subjects) {
+                    QUESTION_DATABASE.subjects[subject].questions.forEach(q => {
+                        if (q.difficulty === 'easy') easy++;
+                        else if (q.difficulty === 'medium') medium++;
+                        else if (q.difficulty === 'hard') hard++;
+                    });
+                }
+                
+                document.getElementById('countEasy').textContent = easy;
+                document.getElementById('countMedium').textContent = medium;
+                document.getElementById('countHard').textContent = hard;
+            }
+            
+            renderQuestionsList() {
+                const list = document.getElementById('questionsList');
+                const start = (this.currentPage - 1) * this.questionsPerPage;
+                const end = start + this.questionsPerPage;
+                const pageQuestions = this.currentQuestions.slice(start, end);
+                
+                // Atualizar informações da página
+                const totalPages = Math.ceil(this.currentQuestions.length / this.questionsPerPage);
+                document.getElementById('pageInfo').textContent = `Página ${this.currentPage} de ${totalPages}`;
+                document.getElementById('prevPage').disabled = this.currentPage === 1;
+                document.getElementById('nextPage').disabled = this.currentPage === totalPages;
+                document.getElementById('showingCount').textContent = `Mostrando ${start + 1}-${Math.min(end, this.currentQuestions.length)} de ${this.currentQuestions.length}`;
+                
+                if (pageQuestions.length === 0) {
+                    list.innerHTML = `
+                        <div class="text-center py-8">
+                            <i class="fas fa-search text-gray-300 text-4xl mb-4"></i>
+                            <h3 class="text-lg font-bold text-gray-700 mb-2">Nenhuma questão encontrada</h3>
+                            <p class="text-gray-500">Tente ajustar os filtros para ver mais questões.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = '';
+                pageQuestions.forEach((q, index) => {
+                    const question = QUESTION_DATABASE.getQuestionById(q.id);
+                    const userAnswer = this.storage.getUserAnswer(q.id);
+                    const isAnswered = !!userAnswer;
+                    const isCorrect = userAnswer?.isCorrect;
+                    
+                    html += `
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-${question.color}-300 transition duration-300 cursor-pointer question-item" data-id="${q.id}">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-lg ${getSubjectClass(question.subjectName)} flex items-center justify-center mr-3">
+                                        <i class="${question.icon} text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900">${question.subjectName} - ${q.topic}</h4>
+                                        <div class="flex items-center space-x-2 mt-1">
+                                            <span class="text-xs px-2 py-1 bg-gray-100 text-gray-800 rounded-full">${q.year}</span>
+                                            <span class="text-xs px-2 py-1 ${getDifficultyClass(q.difficulty)} rounded-full">${getDifficultyText(q.difficulty)}</span>
+                                            ${isAnswered ? `
+                                                <span class="text-xs px-2 py-1 ${isCorrect ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'} rounded-full">
+                                                    ${isCorrect ? '✓ Acertou' : '✗ Errou'}
+                                                </span>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-${question.color}-600">${q.points} XP</div>
+                                    <div class="text-sm text-gray-500">Questão ${start + index + 1}</div>
+                                </div>
+                            </div>
+                            <p class="mt-3 text-gray-700 line-clamp-2">${q.text}</p>
+                        </div>
+                    `;
+                });
+                
+                list.innerHTML = html;
+                
+                // Adicionar eventos às questões
+                document.querySelectorAll('.question-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        const questionId = item.dataset.id;
+                        this.showQuestion(questionId);
+                    });
+                });
+            }
+            
+            showQuestion(questionId) {
+                const question = QUESTION_DATABASE.getQuestionById(questionId);
+                if (!question) return;
+                
+                const userAnswer = this.storage.getUserAnswer(questionId);
+                
+                let optionsHtml = '';
+                question.options.forEach((option, index) => {
+                    const optionLetter = String.fromCharCode(65 + index);
+                    let optionClass = 'question-option';
+                    let isSelected = false;
+                    
+                    if (userAnswer) {
+                        if (index === question.correct) {
+                            optionClass += ' correct';
+                        }
+                        if (userAnswer.selectedOption === index) {
+                            isSelected = true;
+                            if (index !== question.correct) {
+                                optionClass += ' incorrect';
+                            }
+                        }
+                    }
+                    
+                    optionsHtml += `
+                        <div class="${optionClass} ${isSelected ? 'selected' : ''} p-4 border border-gray-200 rounded-lg mb-3 cursor-pointer hover:border-${question.color}-300 transition duration-300" data-option="${index}">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 border border-gray-300 rounded-full flex items-center justify-center mr-3 font-bold">${optionLetter}</div>
+                                <div class="flex-1">${option}</div>
+                                ${userAnswer && index === question.correct ? 
+                                    '<i class="fas fa-check text-green-500 ml-2"></i>' : 
+                                    userAnswer && isSelected && !userAnswer.isCorrect ? 
+                                    '<i class="fas fa-times text-red-500 ml-2"></i>' : ''
+                                }
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                const questionHtml = `
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-xl ${getSubjectClass(question.subjectName)} flex items-center justify-center mr-3">
+                                    <i class="${question.icon} text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">${question.subjectName}</h3>
+                                    <div class="flex items-center space-x-2 mt-1">
+                                        <span class="text-sm px-2 py-1 bg-gray-100 text-gray-800 rounded-full">ENEM ${question.year}</span>
+                                        <span class="text-sm px-2 py-1 ${getDifficultyClass(question.difficulty)} rounded-full">${getDifficultyText(question.difficulty)}</span>
+                                        <span class="text-sm px-2 py-1 bg-${question.color}-100 text-${question.color}-800 rounded-full">${question.points} XP</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm text-gray-600">ID: ${questionId}</div>
+                                ${userAnswer ? `
+                                    <div class="text-sm ${userAnswer.isCorrect ? 'text-green-600' : 'text-red-600'} font-medium">
+                                        ${userAnswer.isCorrect ? '✓ Você acertou!' : '✗ Você errou!'}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                            <p class="text-lg text-gray-800 leading-relaxed">${question.text}</p>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold text-gray-900 mb-4">Alternativas</h4>
+                            <div id="questionOptions">
+                                ${optionsHtml}
+                            </div>
+                        </div>
+                        
+                        ${userAnswer ? `
+                            <div class="bg-${userAnswer.isCorrect ? 'green' : 'red'}-50 border border-${userAnswer.isCorrect ? 'green' : 'red'}-200 rounded-xl p-6 mb-6">
+                                <h4 class="font-bold text-${userAnswer.isCorrect ? 'green' : 'red'}-800 mb-2">
+                                    <i class="fas fa-${userAnswer.isCorrect ? 'check-circle' : 'times-circle'} mr-2"></i>
+                                    ${userAnswer.isCorrect ? 'Resposta Correta!' : 'Resposta Incorreta'}
+                                </h4>
+                                <p class="text-gray-700">${question.explanation}</p>
+                                ${!userAnswer.isCorrect ? `
+                                    <div class="mt-3 p-3 bg-white rounded-lg">
+                                        <p class="text-sm font-medium">Resposta correta: <span class="text-green-600">${String.fromCharCode(65 + question.correct)}</span></p>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                        
+                        <div class="flex justify-between">
+                            <button id="prevQuestion" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-3 px-6 rounded-lg transition duration-300">
+                                <i class="fas fa-chevron-left mr-2"></i> Anterior
+                            </button>
+                            
+                            ${!userAnswer ? `
+                                <button id="submitAnswer" class="bg-${question.color}-600 hover:bg-${question.color}-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300">
+                                    <i class="fas fa-paper-plane mr-2"></i> Enviar Resposta
+                                </button>
+                            ` : `
+                                <button id="nextQuestion" class="bg-${question.color}-600 hover:bg-${question.color}-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300">
+                                    <i class="fas fa-arrow-right mr-2"></i> Próxima Questão
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('currentQuestion').innerHTML = questionHtml;
+                document.getElementById('questionsTitle').textContent = 'Questão Atual';
+                document.getElementById('questionsSubtitle').textContent = `${question.subjectName} - ${question.topic}`;
+                
+                // Rolar para a questão
+                document.getElementById('currentQuestion').scrollIntoView({ behavior: 'smooth' });
+                
+                // Adicionar eventos
+                if (!userAnswer) {
+                    // Selecionar opção
+                    document.querySelectorAll('.question-option').forEach(option => {
+                        option.addEventListener('click', () => {
+                            document.querySelectorAll('.question-option').forEach(o => {
+                                o.classList.remove('selected');
+                            });
+                            option.classList.add('selected');
+                        });
+                    });
+                    
+                    // Enviar resposta
+                    document.getElementById('submitAnswer').addEventListener('click', () => {
+                        const selectedOption = document.querySelector('.question-option.selected');
+                        if (!selectedOption) {
+                            this.showNotification('Selecione uma alternativa antes de enviar!', 'warning');
+                            return;
+                        }
+                        
+                        const optionIndex = parseInt(selectedOption.dataset.option);
+                        const isCorrect = optionIndex === question.correct;
+                        
+                        // Registrar resposta
+                        const result = this.storage.registerAnswer(questionId, optionIndex, isCorrect);
+                        
+                        // Mostrar animação de pontos
+                        if (isCorrect) {
+                            this.showPointsAnimation(result.points);
+                            this.showNotification(`+${result.points} XP! Resposta correta!`, 'success');
+                        } else {
+                            this.showNotification('Resposta incorreta. Continue estudando!', 'error');
+                        }
+                        
+                        // Recarregar dashboard
+                        this.loadDashboard();
+                        
+                        // Mostrar questão com resultado
+                        setTimeout(() => {
+                            this.showQuestion(questionId);
+                        }, 500);
+                    });
+                } else {
+                    // Botão para próxima questão
+                    document.getElementById('nextQuestion').addEventListener('click', () => {
+                        this.showRandomQuestion();
+                    });
+                }
+                
+                // Botão para questão anterior
+                if (document.getElementById('prevQuestion')) {
+                    document.getElementById('prevQuestion').addEventListener('click', () => {
+                        const currentIndex = this.currentQuestions.findIndex(q => q.id === questionId);
+                        if (currentIndex > 0) {
+                            this.showQuestion(this.currentQuestions[currentIndex - 1].id);
+                        }
+                    });
+                }
+            }
+            
+            showRandomQuestion() {
+                // Encontrar uma questão não respondida aleatoriamente
+                const unansweredQuestions = this.currentQuestions.filter(q => {
+                    return !this.storage.getUserAnswer(q.id);
+                });
+                
+                if (unansweredQuestions.length > 0) {
+                    const randomQuestion = unansweredQuestions[Math.floor(Math.random() * unansweredQuestions.length)];
+                    this.showQuestion(randomQuestion.id);
+                } else {
+                    // Todas respondidas, mostrar qualquer uma
+                    if (this.currentQuestions.length > 0) {
+                        const randomQuestion = this.currentQuestions[Math.floor(Math.random() * this.currentQuestions.length)];
+                        this.showQuestion(randomQuestion.id);
+                    } else {
+                        this.showNotification('Nenhuma questão disponível com os filtros atuais.', 'warning');
+                    }
+                }
+            }
+            
+            showPointsAnimation(points) {
+                const animation = document.createElement('div');
+                animation.className = 'points-animation';
+                animation.textContent = `+${points} XP`;
+                animation.style.color = '#10B981';
+                animation.style.left = `${window.innerWidth / 2}px`;
+                animation.style.top = `${window.innerHeight / 2}px`;
+                
+                document.body.appendChild(animation);
+                
+                setTimeout(() => {
+                    animation.remove();
+                }, 1000);
+            }
+            
+            updateCurrentSubjectStats() {
+                const subject = this.currentFilters.subject;
+                const stats = this.currentUser.progress;
+                
+                if (subject === 'all') {
+                    document.getElementById('subjectStatsTitle').textContent = 'Estatísticas Gerais';
+                    
+                    let totalAnswered = 0, totalCorrect = 0;
+                    for (const s in stats) {
+                        totalAnswered += stats[s].answered;
+                        totalCorrect += stats[s].correct;
+                    }
+                    
+                    const accuracy = totalAnswered > 0 ? (totalCorrect / totalAnswered) * 100 : 0;
+                    
+                    document.getElementById('subjectStats').innerHTML = `
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Total:</span>
+                            <span class="font-bold">${totalAnswered}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Acertos:</span>
+                            <span class="font-bold text-green-600">${totalCorrect}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Erros:</span>
+                            <span class="font-bold text-red-600">${totalAnswered - totalCorrect}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Taxa:</span>
+                            <span class="font-bold">${accuracy.toFixed(1)}%</span>
+                        </div>
+                    `;
+                } else if (QUESTION_DATABASE.subjects[subject]) {
+                    const subjectData = QUESTION_DATABASE.subjects[subject];
+                    const subjectStats = stats[subject];
+                    
+                    document.getElementById('subjectStatsTitle').textContent = `Estatísticas: ${subjectData.name}`;
+                    
+                    const accuracy = subjectStats.answered > 0 ? (subjectStats.correct / subjectStats.answered) * 100 : 0;
+                    
+                    document.getElementById('subjectStats').innerHTML = `
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Total:</span>
+                            <span class="font-bold">${subjectStats.answered}/${subjectData.totalQuestions}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Acertos:</span>
+                            <span class="font-bold text-green-600">${subjectStats.correct}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Erros:</span>
+                            <span class="font-bold text-red-600">${subjectStats.answered - subjectStats.correct}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Taxa:</span>
+                            <span class="font-bold">${accuracy.toFixed(1)}%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Nota TRI:</span>
+                            <span class="font-bold text-${subjectData.color}-600">${subjectStats.score}</span>
+                        </div>
+                    `;
+                }
+            }
+            
+            updateSubjectStats() {
+                const container = document.querySelector('#questoes .lg\\:col-span-3 > .bg-white:nth-child(3) > .grid');
+                if (!container) return;
+                
+                let html = '';
+                const subjects = ['math', 'physics', 'chemistry', 'biology', 'history', 'geography'];
+                
+                subjects.forEach(subjectId => {
+                    const subject = QUESTION_DATABASE.subjects[subjectId];
+                    const stats = this.currentUser.progress[subjectId];
+                    const accuracy = stats.answered > 0 ? (stats.correct / stats.answered) * 100 : 0;
+                    const progressPercent = (stats.answered / subject.totalQuestions) * 100;
+                    
+                    html += `
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 rounded-lg ${getSubjectClass(subject.name)} flex items-center justify-center mr-3">
+                                    <i class="${subject.icon} text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">${subject.name}</h4>
+                                    <p class="text-xs text-gray-600">${stats.answered}/${subject.totalQuestions}</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span class="text-gray-600">Progresso</span>
+                                        <span class="font-bold">${progressPercent.toFixed(1)}%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="h-2 rounded-full bg-${subject.color}-600" style="width: ${progressPercent}%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span class="text-gray-600">Acertos</span>
+                                        <span class="font-bold text-green-600">${accuracy.toFixed(1)}%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="h-2 rounded-full bg-green-600" style="width: ${accuracy}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            }
+            
+            updateAverageScore() {
+                const math = parseInt(document.getElementById('mathValue').textContent);
+                const nature = parseInt(document.getElementById('natureValue').textContent);
+                const human = parseInt(document.getElementById('humanValue').textContent);
+                const language = parseInt(document.getElementById('languageValue').textContent);
+                const writing = parseInt(document.getElementById('writingValue').textContent);
+                
+                const average = Math.round((math + nature + human + language + writing) / 5);
+                document.getElementById('averageScore').textContent = average;
+            }
+            
+            calculateEnemScore() {
+                const scores = {
+                    math: parseInt(document.getElementById('mathValue').textContent),
+                    nature: parseInt(document.getElementById('natureValue').textContent),
+                    human: parseInt(document.getElementById('humanValue').textContent),
+                    language: parseInt(document.getElementById('languageValue').textContent),
+                    writing: parseInt(document.getElementById('writingValue').textContent)
+                };
+                
+                const average = Math.round((scores.math + scores.nature + scores.human + scores.language + scores.writing) / 5);
+                
+                // Análise baseada na nota
+                let analysis = '';
+                let color = 'blue';
+                
+                if (average < 500) {
+                    analysis = 'Você precisa melhorar bastante. Foque nos conteúdos básicos!';
+                    color = 'red';
+                } else if (average < 600) {
+                    analysis = 'Nota abaixo da média. Continue praticando!';
+                    color = 'orange';
+                } else if (average < 700) {
+                    analysis = 'Nota boa! Com mais prática você chega na universidade.';
+                    color = 'yellow';
+                } else if (average < 800) {
+                    analysis = 'Excelente nota! Você tem grandes chances de passar!';
+                    color = 'green';
+                } else {
+                    analysis = 'Nota excepcional! Você está pronto para qualquer curso!';
+                    color = 'purple';
+                }
+                
+                const modalHtml = `
+                    <div class="fixed inset-0 flex items-center justify-center z-50 p-4">
+                        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full">
+                            <div class="p-6 border-b">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="text-2xl font-bold text-gray-900">Resultado ENEM</h3>
+                                    <button class="text-gray-500 hover:text-gray-700 close-modal">
+                                        <i class="fas fa-times text-xl"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="p-6">
+                                <div class="text-center mb-6">
+                                    <div class="text-5xl font-bold text-${color}-600 mb-2">${average}</div>
+                                    <p class="text-gray-600">Média Geral</p>
+                                </div>
+                                
+                                <div class="space-y-4 mb-6">
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <span class="font-medium">Matemática</span>
+                                        <span class="font-bold text-blue-600">${scores.math}</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <span class="font-medium">Ciências da Natureza</span>
+                                        <span class="font-bold text-purple-600">${scores.nature}</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <span class="font-medium">Ciências Humanas</span>
+                                        <span class="font-bold text-green-600">${scores.human}</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <span class="font-medium">Linguagens</span>
+                                        <span class="font-bold text-red-600">${scores.language}</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <span class="font-medium">Redação</span>
+                                        <span class="font-bold text-yellow-600">${scores.writing}</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-${color}-50 border border-${color}-200 rounded-xl p-4 mb-6">
+                                    <h4 class="font-bold text-${color}-800 mb-2">Análise:</h4>
+                                    <p class="text-gray-700">${analysis}</p>
+                                </div>
+                                
+                                <button class="w-full bg-${color}-600 hover:bg-${color}-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300 close-modal">
+                                    Entendido
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                const modal = document.createElement('div');
+                modal.innerHTML = modalHtml;
+                document.body.appendChild(modal.firstElementChild);
+                
+                // Adicionar overlay
+                document.getElementById('overlay').classList.add('active');
+                
+                // Fechar modal
+                modal.querySelectorAll('.close-modal').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.getElementById('overlay').classList.remove('active');
+                        modal.firstElementChild.remove();
+                    });
+                });
+            }
+            
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `fixed top-4 right-4 p-4 rounded-xl shadow-lg z-50 transform transition-all duration-300 ${getNotificationClass(type)}`;
+                notification.style.transform = 'translateX(400px)';
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas ${getNotificationIcon(type)} mr-3 text-lg"></i>
+                        <div class="flex-1">${message}</div>
+                        <button class="ml-4 text-gray-600 hover:text-gray-900 close-notification">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animação de entrada
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 10);
+                
+                // Fechar notificação
+                notification.querySelector('.close-notification').addEventListener('click', () => {
+                    notification.style.transform = 'translateX(400px)';
+                    setTimeout(() => {
+                        if (notification.parentElement) {
+                            notification.remove();
+                        }
+                    }, 300);
+                });
+                
+                // Remover automaticamente após 5 segundos
+                setTimeout(() => {
+                    if (notification.parentElement) {
+                        notification.style.transform = 'translateX(400px)';
+                        setTimeout(() => {
+                            if (notification.parentElement) {
+                                notification.remove();
+                            }
+                        }, 300);
+                    }
+                }, 5000);
+                
+                // Atualizar contador de notificações
+                const count = parseInt(document.getElementById('notificationCount').textContent);
+                document.getElementById('notificationCount').textContent = count + 1;
+                
+                // Adicionar à lista de notificações
+                const notificationList = document.getElementById('notificationList');
+                if (notificationList.children[0]?.classList?.contains('text-center')) {
+                    notificationList.innerHTML = '';
+                }
+                
+                const notificationItem = document.createElement('div');
+                notificationItem.className = `p-3 ${getNotificationBgClass(type)} rounded-lg`;
+                notificationItem.innerHTML = `
+                    <p class="text-sm font-medium">${message}</p>
+                    <p class="text-xs text-gray-600">Agora há pouco</p>
+                `;
+                notificationList.prepend(notificationItem);
+            }
+        }
+
+        // Funções auxiliares
+        function getSubjectClass(subjectName) {
+            const classes = {
+                'Matemática': 'subject-math',
+                'Física': 'subject-physics',
+                'Química': 'subject-chemistry',
+                'Biologia': 'subject-biology',
+                'História': 'subject-history',
+                'Geografia': 'subject-geography',
+                'Filosofia': 'subject-philosophy',
+                'Sociologia': 'subject-sociology',
+                'Português': 'subject-portuguese',
+                'Literatura': 'subject-literature',
+                'Inglês': 'subject-english',
+                'Artes': 'subject-arts'
+            };
+            return classes[subjectName] || 'bg-gray-600';
+        }
+
+        function getDifficultyClass(difficulty) {
+            const classes = {
+                'easy': 'bg-green-100 text-green-800',
+                'medium': 'bg-yellow-100 text-yellow-800',
+                'hard': 'bg-red-100 text-red-800'
+            };
+            return classes[difficulty] || 'bg-gray-100 text-gray-800';
+        }
+
+        function getDifficultyText(difficulty) {
+            const texts = {
+                'easy': 'Fácil',
+                'medium': 'Médio',
+                'hard': 'Difícil'
+            };
+            return texts[difficulty] || 'Desconhecida';
+        }
+
+        function getNotificationClass(type) {
+            const classes = {
+                'info': 'bg-blue-100 text-blue-800 border border-blue-200',
+                'success': 'bg-green-100 text-green-800 border border-green-200',
+                'warning': 'bg-yellow-100 text-yellow-800 border border-yellow-200',
+                'error': 'bg-red-100 text-red-800 border border-red-200'
+            };
+            return classes[type] || classes.info;
+        }
+
+        function getNotificationBgClass(type) {
+            const classes = {
+                'info': 'bg-blue-50',
+                'success': 'bg-green-50',
+                'warning': 'bg-yellow-50',
+                'error': 'bg-red-50'
+            };
+            return classes[type] || classes.info;
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                'info': 'fa-info-circle',
+                'success': 'fa-check-circle',
+                'warning': 'fa-exclamation-triangle',
+                'error': 'fa-times-circle'
+            };
+            return icons[type] || icons.info;
+        }
+
+        // Inicializar a aplicação
+        const app = new ENEMApp();
+        
+        // Adicionar estilos CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            .sidebar-menu-item {
+                display: flex;
+                align-items: center;
+                padding: 12px 16px;
+                border-radius: 12px;
+                color: #4B5563;
+                text-decoration: none;
+                transition: all 0.3s ease;
+                margin-bottom: 4px;
+            }
+            
+            .sidebar-menu-item:hover {
+                background-color: #F3F4F6;
+                color: #1F2937;
+            }
+            
+            .sidebar-menu-item.active {
+                background-color: #3B82F6;
+                color: white;
+            }
+            
+            .sidebar-menu-item i {
+                width: 20px;
+                margin-right: 12px;
+                text-align: center;
+            }
+            
+            .line-clamp-2 {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            
+            .mode-btn.active {
+                background-color: white;
+                box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            }
+            
+            /* Estilizar sliders */
+            input[type="range"] {
+                -webkit-appearance: none;
+                height: 6px;
+                border-radius: 3px;
+                background: rgba(255, 255, 255, 0.2);
+                outline: none;
+            }
+            
+            input[type="range"]::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: white;
+                cursor: pointer;
+                border: 2px solid rgba(255, 255, 255, 0.5);
+            }
+            
+            input[type="range"]::-moz-range-thumb {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: white;
+                cursor: pointer;
+                border: 2px solid rgba(255, 255, 255, 0.5);
+            }
+            
+            /* Scrollbar personalizada */
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            
+            ::-webkit-scrollbar-track {
+                background: #F3F4F6;
+                border-radius: 4px;
+            }
+            
+            ::-webkit-scrollbar-thumb {
+                background: #9CA3AF;
+                border-radius: 4px;
+            }
+            
+            ::-webkit-scrollbar-thumb:hover {
+                background: #6B7280;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
