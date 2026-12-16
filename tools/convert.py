@@ -1,4 +1,4 @@
-import json,glob,re,os,sys,unicodedata,collections
+import json,glob,re,os,sys,unicodedata,collections,html
 from PIL import Image
 SRC=sys.argv[2] if len(sys.argv)>2 else '/tmp/ext/enem-api/public'; OUT=sys.argv[1]
 # revisão manual (matéria, assunto, dificuldade, explicação) em tools/meta/*.jsonl
@@ -60,6 +60,7 @@ for f in sorted(glob.glob(SRC+'/*/questions/*/details.json')):
     d=json.load(open(f)); y=d['year']; dirn=f.split('/')[-2]; d['discipline']=area_of(d)
     if len(d['alternatives'])!=5: stats['skip']+=1; continue
     ctx=d['context'] or ''
+    ctx=html.unescape(re.sub(r'</?(p|strong|span|em|b|i|br|div)\b[^>]*>','',ctx))
     def rep(m):
         global miss
         r=conv_img(m.group(1),y,dirn)
