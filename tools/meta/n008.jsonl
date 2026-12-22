@@ -1,0 +1,24 @@
+{"id":"e2017-97","s":"quimica","t":"Atomística e tabela periódica","d":1,"exp":"O sódio do sal, aquecido pela chama, tem os elétrons excitados. Ao voltarem ao nível de origem, emitem luz amarela, a cor típica do sódio (é o teste de chama)."}
+{"id":"e2017-100","s":"biologia","t":"Fisiologia humana","d":1,"exp":"A plaqueta artificial acelera a coagulação. Quem mais se beneficia são os hemofílicos, que têm falhas nos fatores de coagulação e sangram demais."}
+{"id":"e2017-102","s":"quimica","t":"Ligações e propriedades","d":2,"exp":"Os núcleos são sais de amônio, formados por íons (NH₄⁺ e X⁻). A água é polar; seus dipolos se orientam em torno dos íons: interação íon-dipolo."}
+{"id":"e2017-104","s":"quimica","t":"Radioatividade","d":2,"exp":"6 750 emissões por hora são 112,5 por minuto; divididas por 30 g, dão 3,75 por min·g. Como 15 → 7,5 → 3,75 são duas meias-vidas, a idade é 2 × 5 730 = 11 460 anos."}
+{"id":"e2017-106","s":"quimica","t":"Ligações e propriedades","d":2,"exp":"Óleos essenciais são voláteis. Coletando a planta de madrugada, antes do calor do sol, evita-se que as substâncias de interesse evaporem."}
+{"id":"e2017-109","s":"biologia","t":"Ecologia","d":1,"exp":"Na piracema, os peixes nadam rio acima para se reproduzir. A barragem bloqueia o caminho e encurta o percurso da migração, prejudicando a reprodução."}
+{"id":"e2017-111","s":"biologia","t":"Ecologia","d":1,"exp":"O mercúrio não é eliminado e se acumula a cada nível trófico. Os botos, predadores no topo da cadeia, concentram mais (magnificação trófica)."}
+{"id":"e2017-115","s":"quimica","t":"Separação de misturas","d":1,"exp":"A rotação rápida acelera a decantação: o componente mais denso vai para o fundo do tubo e o menos denso fica em cima. A separação depende da densidade."}
+{"id":"e2017-117","s":"biologia","t":"Genética","d":3,"exp":"Em cada célula feminina, um dos X é inativado ao acaso. Depois que as gêmeas se separaram, numa delas predominou a inativação do X normal e a DMD apareceu; na outra, não."}
+{"id":"e2017-120","s":"quimica","t":"Soluções","d":2,"exp":"A osmose empurra a água para o lado salgado. Para inverter o fluxo, a pressão mecânica deve agir em sentido oposto e ser maior que a pressão osmótica."}
+{"id":"e2017-123","s":"biologia","t":"Botânica","d":1,"exp":"Bromélias vivem sobre as árvores sem parasitá-las. Suas folhas em roseta formam um reservatório que acumula água da chuva e matéria orgânica."}
+{"id":"e2017-124","s":"quimica","t":"Termoquímica","d":3,"exp":"Pela lei de Hess: 2 × (–36) + 47 + 3 × (–25) = –100 kJ para 6 FeO + 6 CO → 6 Fe + 6 CO₂. Por mol de FeO: –100/6 ≈ –17 kJ."}
+{"id":"e2017-126","s":"quimica","t":"Atomística e tabela periódica","d":1,"exp":"O flúor é o elemento mais eletronegativo, com enorme tendência a atrair elétrons. Só ele conseguiu arrancar elétrons de gases nobres como o xenônio e formar compostos."}
+{"id":"e2017-128","s":"biologia","t":"Fisiologia humana","d":1,"exp":"Os cones percebem diferentes comprimentos de onda e permitem distinguir cores. Sem eles, a visão em cores fica comprometida; os bastonetes servem à visão com pouca luz."}
+{"id":"e2017-129","s":"fisica","t":"Eletricidade","d":2,"exp":"Para i ≤ 0,01 A com 10 000 V, a resistência total deve ser de 10⁶ Ω. O corpo tem cerca de 10³ Ω, então a resistência interna do gerador precisa ser milhares de vezes maior."}
+{"id":"e2017-131","s":"fisica","t":"Cinemática","d":3,"exp":"O atento freia a 14 m/s: d = 14²/(2·5) = 19,6 m. O desatento acelera mais 1 s (percorre 14,5 m e chega a 15 m/s) e freia em 15²/10 = 22,5 m. Diferença: 14,5 + 22,5 − 19,6 = 17,4 m."}
+{"id":"e2017-132","s":"biologia","t":"Citologia","d":1,"exp":"Com muito sal fora, o meio externo fica hipertônico e a água sai das células por osmose. Sem água, os microrganismos não se desenvolvem e o alimento se conserva."}
+{"id":"e2017-133","s":"fisica","t":"Magnetismo","d":3,"exp":"A tensão máxima é proporcional a N·B·A·f. Dobrar N dobra a tensão, mas também o comprimento do fio e sua resistência, e a corrente de curto (V/R) fica igual. Os outros fatores dobrariam V sem mudar R."}
+{"id":"e2017-135","s":"biologia","t":"Fisiologia humana","d":1,"exp":"Introduzir células novas no organismo para tratar uma doença é o que se faz há décadas na transfusão de sangue, que repõe hemácias, plaquetas e plasma."}
+{"id":"e2016-46","s":"quimica","t":"Ligações e propriedades","d":1,"exp":"A capsaicina é pouco polar e está dissolvida em álcool e óleo. Como se dissolve muito pouco em água, a lavagem com água não a remove."}
+{"id":"e2016-50","x":true}
+{"id":"e2016-51","s":"quimica","t":"Ácidos, bases e sais","d":2,"exp":"Se houver íons Ba²⁺ dissolvidos no filtrado, o H₂SO₄ os precipita como sulfato de bário (BaSO₄), um sólido branco insolúvel."}
+{"id":"e2016-54","x":true}
+{"id":"e2016-56","s":"biologia","t":"Citologia","d":1,"exp":"O ciclo de Krebs ocorre na matriz da mitocôndria. A proteína bloqueadora deve ter um peptídeo sinal que a leve até essa organela."}
