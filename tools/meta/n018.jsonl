@@ -1,0 +1,9 @@
+{"id":"e2023-114","x":true}
+{"id":"e2023-116","s":"biologia","t":"Ecologia","d":1,"exp":"Na figura, a etapa 2 transforma detritos em amônia: é a amonificação, feita por decompositores. Sem eles, essa etapa não ocorreria."}
+{"id":"e2023-118","s":"quimica","t":"Química orgânica","d":2,"exp":"O texto pede hidrocarboneto saturado, com 8 a 12 carbonos e ramificado. O 2,2,4-trimetilpentano (isoctano, 8 C) é o único que cumpre tudo.","trap":"O n-decano é saturado, mas não ramificado; IV tem dupla ligação e V é álcool."}
+{"id":"e2023-119","s":"quimica","t":"Estequiometria","d":2,"exp":"Pela equação dos gases, p = nRT/V = 0,1 × 0,082 × 923 / 0,1 ≈ 76 atm (650 °C = 923 K; 100 mL = 0,1 L)."}
+{"id":"e2023-120","s":"fisica","t":"Eletricidade","d":3,"exp":"Cada conjunto lâmpada + R em paralelo tem resistência menor que R. Quando L2 queima, seu conjunto passa a ter resistência R, a resistência total aumenta e a corrente cai. L1 e L3 ficam menos brilhantes."}
+{"id":"e2023-121","s":"quimica","t":"Ligações e propriedades","d":2,"exp":"O caráter iônico é maior quanto maior a diferença de eletronegatividade. Entre os metais da tabela, o potássio tem a menor (0,82), formando a ligação mais iônica com o carboxilato."}
+{"id":"e2023-123","s":"quimica","t":"Química orgânica","d":3,"exp":"O ibuprofeno tem isomeria óptica por ter um carbono quiral (ligado a quatro grupos diferentes). Das estruturas, só a escopolamina tem carbono quiral."}
+{"id":"e2023-126","s":"quimica","t":"Ligações e propriedades","d":2,"exp":"A amina reage com HCl e forma um sal, (R₃NH)⁺Cl⁻. Com caráter iônico, o fármaco fica mais solúvel em água e circula melhor no plasma."}
+{"id":"e2023-127","s":"biologia","t":"Bioquímica","d":3,"exp":"Com a citocromo c oxidase bloqueada, os elétrons param na cadeia e os transportadores ficam reduzidos. O NADH deixa de ser oxidado a NAD⁺ e se acumula na célula."}
