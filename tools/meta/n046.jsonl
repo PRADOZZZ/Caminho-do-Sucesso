@@ -1,0 +1,12 @@
+{"id":"e2010-56","s":"fisica","t":"Termologia","d":1,"exp":"A figura mostra energia geotérmica: perto das placas tectônicas, o magma aquece rochas e água subterrânea, e o vapor move turbinas. O calor vem do magma no subsolo, não de erupções."}
+{"id":"e2010-62","s":"biologia","t":"Fisiologia humana","d":1,"exp":"Os dois papéis ocupam a mesma área por fora, mas o dobrado tem mais superfície e absorveu mais água. As microvilosidades fazem o mesmo no intestino: aumentam a superfície de absorção."}
+{"id":"e2010-63","s":"quimica","t":"Eletroquímica","d":1,"exp":"Na célula a combustível, H₂ e O₂ reagem gerando corrente elétrica diretamente, sem queima. O produto é água, então não há gases poluentes como nas usinas a combustível fóssil."}
+{"id":"e2010-68","x":true}
+{"id":"e2010-69","s":"quimica","t":"Termoquímica","d":3,"exp":"Um litro tem 790 g de álcool. Metanol: 790/32 ≈ 24,7 mol × 726 kJ ≈ 17,9 MJ. Etanol: 790/46 ≈ 17,2 mol × 1 367 kJ ≈ 23,5 MJ. Pelo mesmo custo, o etanol dá mais energia.","trap":"Comparar os calores por mol sem converter para litro dá ordem certa mas valores errados."}
+{"id":"e2010-70","s":"fisica","t":"Eletricidade","d":3,"exp":"A resistência não muda: R = 220²/5 500 = 8,8 Ω. Ligada em 127 V, a potência fica 127²/8,8 ≈ 1 830 W."}
+{"id":"e2010-73","x":true}
+{"id":"e2010-75","s":"biologia","t":"Ecologia","d":2,"exp":"Pinheiro e gralha-azul indicam a Mata de Araucárias; árvores tortuosas de casca grossa, o Cerrado. Os trechos do outro pesquisador, no caminho até o Nordeste, descrevem a Zona dos Cocais e a Caatinga."}
+{"id":"e2010-77","s":"quimica","t":"Ácidos, bases e sais","d":1,"exp":"O monofluoracetato de sódio é um sal. Ele se forma quando o ácido monofluoracético reage com uma base, o NaOH: o H⁺ do ácido e o OH⁻ da base viram água."}
+{"id":"e2010-80","s":"quimica","t":"Química orgânica","d":3,"exp":"No tipo B, o enxofre faz a dupla com o fósforo (P=S) e os outros ligantes são oxigênios. A estrutura E tem P=S e dois grupos etoxi (–OCH₂CH₃).","trap":"B também é tipo B, mas tem grupos metoxi, não etoxi."}
+{"id":"e2010-82","s":"quimica","t":"Separação de misturas","d":3,"exp":"Pela equação, cada molécula HR cede seu H⁺ para a água e recebe o cátion metálico, que vai para a fase orgânica. Uma substância que troca H⁺ por cátions é um extrator catiônico."}
+{"id":"e2010-83","s":"quimica","t":"Soluções","d":1,"exp":"3,42 g de sacarose são 3,42/342 = 0,01 mol. Em 50 mL (0,05 L), a concentração é 0,01/0,05 = 0,2 mol/L."}
