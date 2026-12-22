@@ -1,0 +1,10 @@
+{"id":"e2011-73","x":true}
+{"id":"e2011-75","s":"quimica","t":"Cinética e equilíbrio","d":2,"exp":"O refrigerante é ácido. O H⁺ reage com o OH⁻ e forma água, tirando OH⁻ do equilíbrio. Para repor, o equilíbrio vai para a direita e mais hidroxiapatita se dissolve: o dente desmineraliza."}
+{"id":"e2011-77","s":"fisica","t":"Cinemática","d":2,"exp":"A régua cai sob a força peso, constante, então a aceleração é constante (g). Em queda livre a distância cresce com o quadrado do tempo (d = gt²/2), mais rápido que o tempo."}
+{"id":"e2011-78","x":true}
+{"id":"e2011-81","s":"quimica","t":"Estequiometria","d":2,"ans":"D","fixalt":{"0":"2,0 × 10⁰ mol.","1":"2,0 × 10⁻³ mol.","2":"8,0 × 10⁻¹ mol.","3":"8,0 × 10⁻⁴ mol.","4":"5,0 × 10⁻³ mol."},"exp":"Há 0,020 L × 0,1 mol/L = 2,0 × 10⁻³ mol de H₂O₂. A equação mostra 5 H₂O₂ para 2 KMnO₄, então são precisos 2/5 × 2,0 × 10⁻³ = 8,0 × 10⁻⁴ mol de permanganato.","trap":"2,0 × 10⁻³ mol é a quantidade de peróxido, não a de permanganato."}
+{"id":"e2011-84","s":"fisica","t":"Ondulatória","d":2,"exp":"A figura mostra a difração: quando o buraco é pequeno, a onda se espalha ao passar por ele. O som tem comprimento de onda grande e contorna o muro, por isso o menino escondido ouve os colegas."}
+{"id":"e2011-86","s":"fisica","t":"Energia e trabalho","d":2,"exp":"A energia vem da corrida (cinética, etapa I). Passando pela vara, ela deve virar energia potencial gravitacional no ponto mais alto (etapa III). Quanto mais completa a conversão, maior a altura."}
+{"id":"e2011-90","s":"quimica","t":"Química ambiental","d":1,"exp":"Na digestão dos ruminantes, microrganismos do estômago produzem metano, liberado pelo arroto do gado. O metano é um gás estufa bem mais potente que o CO₂."}
+{"id":"e2010-48","s":"fisica","t":"Eletricidade","d":2,"exp":"Cada farol puxa i = P/U = 55/36 ≈ 1,5 A. Em paralelo, os dois somam cerca de 3,1 A. O menor fusível acima disso é o de 5,0 A, laranja."}
+{"id":"e2010-54","s":"fisica","t":"Gravitação","d":2,"exp":"A faixa é vista pela luz do Sol refletida nas nuvens. Se as nuvens daquela camada ficarem mais ou menos densas, refletem a luz de outro modo e a faixa escura some na imagem."}
