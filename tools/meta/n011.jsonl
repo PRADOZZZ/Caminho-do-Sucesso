@@ -1,0 +1,24 @@
+{"id":"e2014-51","s":"quimica","t":"Separação de misturas","d":2,"exp":"O carvão ativado tem enorme área porosa que adsorve moléculas orgânicas, como o clorofórmio. Coagulação e floculação removem partículas em suspensão, não substâncias dissolvidas."}
+{"id":"e2014-52","s":"quimica","t":"Química orgânica","d":2,"exp":"Enantiômeros têm as mesmas propriedades físicas, mas são imagens especulares. Os receptores do corpo também são quirais e reconhecem cada forma de modo diferente: uma seda, a outra causa malformação."}
+{"id":"e2014-53","s":"biologia","t":"Evolução","d":1,"exp":"Evolução é mudança das características das populações ao longo do tempo, sem direção ou meta. Não significa progresso, melhoria ou ficar mais complexo."}
+{"id":"e2014-56","s":"quimica","t":"Química ambiental","d":2,"exp":"O enxofre caiu de 13 000 ppm para 50 ppm. A redução é (13 000 − 50)/13 000 ≈ 0,996, ou seja, 99,6%; as emissões de SO₃ caem na mesma proporção."}
+{"id":"e2014-58","s":"quimica","t":"Química orgânica","d":2,"exp":"Sabão é um sal de ácido graxo: uma longa cadeia apolar ligada a uma ponta iônica (COO⁻Na⁺). Só o C17H33COONa tem as duas partes para formar micelas.","trap":"CH3CH2COONa tem a ponta iônica, mas a cadeia é curta demais para envolver gorduras."}
+{"id":"e2014-60","s":"biologia","t":"Ecologia","d":2,"exp":"Bactérias e fungo disputam o mesmo recurso, o ferro. Ao consumi-lo, as bactérias o tiram do fungo: isso é competição.","trap":"Liberar substâncias que inibem o outro é amensalismo (antibiose), não competição."}
+{"id":"e2014-66","s":"fisica","t":"Termologia","d":2,"exp":"Depois de passar pelas turbinas, o vapor é condensado com água de rios ou do mar. Essa água volta mais quente ao ambiente, causando a poluição térmica."}
+{"id":"e2014-68","s":"fisica","t":"Óptica","d":2,"exp":"A razão sen i / sen r é o índice de refração. Com 1,9 em vez de 1,4, o índice é maior: com o mesmo ângulo de incidência, sen r diminui e o raio se aproxima da normal."}
+{"id":"e2014-70","x":true}
+{"id":"e2014-73","s":"biologia","t":"Citologia","d":2,"exp":"Pela teoria endossimbiótica, a mitocôndria foi uma bactéria. Ela tem DNA circular próprio, como o bacteriano, e se divide sozinha dentro da célula."}
+{"id":"e2014-75","x":true}
+{"id":"e2014-76","s":"fisica","t":"Ondulatória","d":1,"exp":"O corpo humano, a cerca de 37 °C, emite principalmente radiação infravermelha. É ela que os sensores de presença detectam."}
+{"id":"e2014-77","x":true}
+{"id":"e2014-78","s":"biologia","t":"Microbiologia e saúde","d":2,"exp":"O amido é alimento para bactérias e fungos. Ao ser digerido por decompositores, deixa buracos na resina, que se fragmenta mais fácil."}
+{"id":"e2014-84","s":"fisica","t":"Ondulatória","d":1,"exp":"Sintonizar é ajustar a frequência natural do circuito para igualá-la à da emissora. Com frequências iguais, a absorção de energia é máxima: ressonância."}
+{"id":"e2014-86","s":"quimica","t":"Ácidos, bases e sais","d":1,"exp":"A piridina é uma base. O ácido acético do vinagre a neutraliza e forma um sal sem cheiro, que sai com a água."}
+{"id":"e2014-87","s":"fisica","t":"Ondulatória","d":1,"exp":"O que faz uma nota ser dó ou ré é sua altura, determinada pela frequência. O ouvido absoluto reconhece a frequência sem referência."}
+{"id":"e2014-88","s":"quimica","t":"Estequiometria","d":2,"exp":"Cada mol de SO₂ retido forma 1 mol de CaSO₄ (136 g). Com 90% de rendimento: 0,9 × 136 ≈ 122 g."}
+{"id":"e2014-89","s":"biologia","t":"Citologia","d":1,"exp":"O sangue do cordão umbilical tem células-tronco, capazes de se diferenciar em vários tipos de células especializadas. Por isso podem regenerar tecidos."}
+{"id":"e2013-47","s":"quimica","t":"Estequiometria","d":2,"exp":"O recomendado é o dobro de 500 mg: 1 g de cálcio. 1 g / 40 g/mol = 0,025 mol; 0,025 × 6 × 10²³ = 1,5 × 10²² átomos."}
+{"id":"e2013-50","s":"biologia","t":"Microbiologia e saúde","d":1,"exp":"Jenner criou a primeira vacina: o contato com um vírus brando gerou imunidade contra a varíola. O princípio passou a prevenir muitas doenças infecciosas no mundo todo."}
+{"id":"e2013-51","s":"quimica","t":"Química ambiental","d":1,"exp":"Termelétricas queimam combustíveis como carvão, óleo e gás, lançando CO₂, SO₂, NOₓ e fuligem. São as que mais poluem o ar entre as opções."}
+{"id":"e2013-52","s":"fisica","t":"Ondulatória","d":1,"exp":"Ondas de frequências próximas podem interferir na recepção umas das outras. Celulares e rádios operam em faixas perto das usadas na comunicação do avião."}
+{"id":"e2013-53","s":"biologia","t":"Zoologia","d":1,"exp":"Vilosidades são dobras da parede intestinal. Mais vilosidades aumentam a área de contato com o alimento e a absorção de nutrientes."}
