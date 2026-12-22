@@ -1,0 +1,24 @@
+{"id":"e2013-59","s":"biologia","t":"Ecologia","d":2,"exp":"A árvore que cai é decomposta por fungos e bactérias, que respiram e consomem O₂. Perto do solo, no local da queda, a concentração de oxigênio fica menor."}
+{"id":"e2013-60","s":"biologia","t":"Evolução","d":2,"exp":"Comendo o macho, a fêmea ganha nutrientes e produz mais ovos, que carregam os genes dos dois. O comportamento aumenta o sucesso reprodutivo do casal e por isso foi selecionado."}
+{"id":"e2013-61","s":"fisica","t":"Hidrostática","d":2,"exp":"O peso total é (65 + 15 + 20) × 10 = 1 000 N. Pelo princípio de Pascal, com o pistão cinco vezes maior que o tubo, a bomba precisa de 1 000 / 5 = 200 N."}
+{"id":"e2013-62","s":"biologia","t":"Biotecnologia","d":2,"exp":"Cloroplastos têm DNA e ribossomos próprios. Leveduras são fungos, sem cloroplastos; a organela equivalente, com material genético próprio, é a mitocôndria."}
+{"id":"e2013-63","s":"biologia","t":"Ecologia","d":1,"exp":"As espécies exóticas passaram a disputar alimento e espaço com os cascudos. Competição entre espécies diferentes é interespecífica, e os nativos perderam."}
+{"id":"e2013-67","s":"quimica","t":"Química ambiental","d":1,"exp":"Manter palha e resíduos no solo, sem queimar, guarda carbono como matéria orgânica. O solo passa a sequestrar CO₂ em vez de liberá-lo."}
+{"id":"e2013-69","s":"quimica","t":"Ácidos, bases e sais","d":2,"exp":"A oxidação da pirita forma ácido sulfúrico e acidifica a água. O carbonato de cálcio (calcário) é básico e neutraliza essa acidez."}
+{"id":"e2013-71","x":true}
+{"id":"e2013-74","s":"quimica","t":"Eletroquímica","d":2,"exp":"Sacks fez eletrólise: usar corrente para decompor uma substância. A indústria usa eletrólise para obter alumínio da bauxita (alumina fundida)."}
+{"id":"e2013-75","s":"fisica","t":"Eletricidade","d":3,"exp":"P = U²/R. Dobrando U, R tem de ficar 4 vezes maior para P não mudar. Como R = ρL/A, isso se consegue com um quarto da área da seção do fio."}
+{"id":"e2013-76","s":"fisica","t":"Dinâmica","d":2,"exp":"O pé empurra o chão para trás; pela 3ª lei de Newton, o chão empurra o pé para a frente. O atrito é paralelo à rampa e no mesmo sentido do movimento."}
+{"id":"e2013-77","s":"quimica","t":"Estequiometria","d":3,"exp":"O carbono cai de 3,3% para 0,3%: saem 3% de 2 500 kg = 75 kg de C. Cada 12 g de C formam 44 g de CO₂: 75 × 44/12 = 275 kg."}
+{"id":"e2013-78","s":"biologia","t":"Microbiologia e saúde","d":1,"exp":"Homens não vacinados podem pegar rubéola e transmiti-la às gestantes. Vacinar os homens reduz a circulação do vírus e protege as grávidas."}
+{"id":"e2013-79","s":"fisica","t":"Eletricidade","d":2,"exp":"Os elétrons andam devagar no fio. O que se propaga quase à velocidade da luz é o campo elétrico, que põe todas as cargas do circuito em movimento ao mesmo tempo."}
+{"id":"e2013-80","s":"biologia","t":"Ecologia","d":1,"exp":"Produção primária é feita por produtores, que fazem fotossíntese. Entre os grupos citados, só as algas são produtoras."}
+{"id":"e2013-81","s":"quimica","t":"Separação de misturas","d":2,"exp":"Na flotação, bolhas de ar sobem e arrastam os flocos de sulfato de alumínio com as impurezas para a superfície, de onde são retirados."}
+{"id":"e2013-84","s":"biologia","t":"Ecologia","d":1,"exp":"No ambiente novo, o invasor não encontra os predadores e parasitas que o controlavam na origem. Sem esse freio, sua população cresce muito."}
+{"id":"e2013-88","s":"biologia","t":"Genética","d":2,"exp":"O DNA mitocondrial vem só da mãe. O rapaz o herdou da mãe, que o herdou da avó materna; pai e filhos dele não o compartilham."}
+{"id":"e2013-89","s":"fisica","t":"Termologia","d":2,"exp":"O calor cedido pela água quente é igual ao recebido pela fria: mq · (70 − 30) = mf · (30 − 25). Então mq/mf = 5/40 = 0,125."}
+{"id":"e2012-46","s":"quimica","t":"Química ambiental","d":1,"exp":"Reciclar é reprocessar o material para fazer matéria-prima nova, como fundir latas de alumínio em lingotes. Usar a garrafa ou o saco de novo é reutilização."}
+{"id":"e2012-47","s":"fisica","t":"Hidrostática","d":1,"exp":"Pressão é força dividida pela área. Pneus mais largos distribuem o peso do trator em mais área, reduzindo a pressão e a compactação do solo."}
+{"id":"e2012-48","s":"biologia","t":"Biotecnologia","d":2,"exp":"O gene inserido no DNA do milho é transcrito em RNA mensageiro, que é traduzido na proteína responsável pela característica."}
+{"id":"e2012-50","s":"fisica","t":"Energia e trabalho","d":1,"exp":"No carrinho, a energia potencial elástica da mola vira energia cinética. O mesmo acontece no estilingue, quando o elástico esticado lança a pedra."}
+{"id":"e2012-51","s":"biologia","t":"Microbiologia e saúde","d":1,"exp":"Biorremediação é usar organismos que degradam o poluente. O microrganismo deve metabolizar o pesticida, transformando-o em substâncias pouco ou nada tóxicas."}
