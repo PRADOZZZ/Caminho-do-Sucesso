@@ -85,6 +85,7 @@ for f in sorted(glob.glob(SRC+'/*/questions/*/details.json')):
             if m.get(k): q[k]=m[k]
         for k,v in (m.get('fixalt') or {}).items(): q['alts'][int(k)]['t']=v
         if m.get('fixstem'): q['stem']=m['fixstem']
+        for a,b in (m.get('fixctx') or []): q['ctx']=q['ctx'].replace(a,b)
         if m.get('ans'): q['ans']='ABCDE'.index(m['ans'])  # gabarito conferido com a fonte oficial
     out[subj].append(q); stats[subj]+=1
 for s,qs in out.items():
