@@ -1,0 +1,24 @@
+{
+  "name": "Caminho do Sucesso · Cursinho ENEM",
+  "short_name": "Caminho",
+  "description": "Questões reais do ENEM com gabarito, aulas, simulados com nota estimada, revisão, XP e níveis.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F1EA",
+  "theme_color": "#F4F1EA",
+  "categories": ["education"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Treinar 10 questões", "short_name": "Treinar", "url": "./#/praticar?n=10&go=1" },
+    { "name": "Simulados", "url": "./#/simulados" },
+    { "name": "Revisão do dia", "short_name": "Revisão", "url": "./#/revisao" }
+  ]
+}

@@ -34,6 +34,11 @@ export function meCard() {
   $('#meCard').innerHTML = `<span class="av" aria-hidden="true">${esc(p.name.trim()[0] || 'E').toUpperCase()}</span>
     <span style="flex:1;min-width:0"><b>${esc(p.name)}</b><small>Nível ${L.level} · ${fmt(p.xp)} XP</small>
     <span class="bar"><i style="transform:scaleX(${L.pct.toFixed(3)})"></i></span></span>`;
+  const ini = esc(p.name.trim()[0] || 'E').toUpperCase();
+  const chip = $('#lvChip');
+  if (chip) chip.innerHTML = `<span class="ring" style="--p:${L.pct.toFixed(3)}"><b>${L.level}</b></span><span><small>Nível ${L.level}</small>${fmt(p.xp)} XP</span>`;
+  const av = $('#tabAv');
+  if (av) av.textContent = ini;
 }
 
 // Contador animado (somente transform/opacity no restante; aqui só texto)

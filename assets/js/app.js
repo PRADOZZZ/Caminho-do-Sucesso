@@ -21,6 +21,7 @@ const routes = {
   perfil: () => import('./views/perfil.js'),
   redacao: () => import('./views/redacao.js'),
   aula: () => import('./views/aula.js'),
+  mais: () => import('./views/mais.js'),
 };
 
 let cleanup = null;
@@ -44,12 +45,15 @@ async function render() {
     const active = n === r.name || (n === 'materias' && ['materia', 'aula'].includes(r.name)) || (n === 'simulados' && ['prova', 'resultado'].includes(r.name)) || (n === 'praticar' && r.name === 'sessao');
     a.toggleAttribute('aria-current', active); if (active) a.setAttribute('aria-current', 'page');
   });
-  closeMenu();
+  setTab(r.name);
+  document.body.dataset.route = r.name || 'painel';
   try {
     const mod = await load();
     view.innerHTML = '';
     const wrap = document.createElement('div');
     wrap.className = 'view enter';
+    // a animação de entrada some ao terminar, para a barra fixa da questão ficar presa à tela
+    wrap.addEventListener('animationend', () => wrap.classList.remove('enter'), { once: true });
     view.append(wrap);
     cleanup = (await mod.default(wrap, r)) || null;
     document.title = (wrap.dataset.title ? wrap.dataset.title + ' · ' : '') + 'Caminho do Sucesso';
@@ -65,6 +69,7 @@ export function refreshNav() {
   meCard();
   const due = dueList().length;
   $('#navDue').textContent = due ? fmt(due) : '';
+  $('#tabAv').dataset.due = due ? '1' : '';
 }
 
 function onboarding() {
@@ -90,11 +95,36 @@ function onboarding() {
   };
 }
 
-// menu móvel
-const side = $('#side'), btn = $('#menuBtn');
-function closeMenu() { side.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
-btn.onclick = () => { const o = side.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); };
-document.addEventListener('click', e => { if (side.classList.contains('open') && !side.contains(e.target) && e.target !== btn) closeMenu(); });
+// barra de abas do celular: a aba da rota atual fica marcada e o ponto âmbar desliza até ela
+const tabs = $$('.tabs a');
+function setTab(name) {
+  let on = tabs.findIndex(a => a.dataset.tab.split(' ').includes(name));
+  if (on < 0) on = 0;
+  tabs.forEach((a, i) => { if (i === on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('.tabs').style.setProperty('--on', on);
+}
+
+// instalação como app
+let installEvt = null;
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+export const install = {
+  can: () => !!installEvt,
+  done: standalone,
+  ios: () => /iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone(),
+  async run() {
+    if (!installEvt) return false;
+    installEvt.prompt();
+    const { outcome } = await installEvt.userChoice;
+    installEvt = null; showInstall();
+    return outcome === 'accepted';
+  },
+};
+function showInstall() { $$('[data-install]').forEach(b => { b.hidden = !installEvt; b.onclick = () => install.run(); }); }
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; showInstall(); });
+addEventListener('appinstalled', () => { installEvt = null; showInstall(); toast('App instalado na tela inicial'); });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 
 // feedback de XP, nível e conquistas
 onEvent(e => {
