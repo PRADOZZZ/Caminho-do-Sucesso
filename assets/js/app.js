@@ -71,7 +71,7 @@ function onboarding() {
   $('#view').innerHTML = `<div class="view enter" style="max-width:640px;padding-top:6vh">
     <p class="meta">CURSINHO GRATUITO · ENEM E VESTIBULARES</p>
     <h1 class="h1" style="margin-top:10px">Todo caminho começa com <em>um nome</em>.</h1>
-    <p class="lead">São mais de 2.700 questões reais do ENEM com gabarito oficial, simulados cronometrados, nota estimada, revisão do que você errou e níveis que sobem com o seu esforço. Seu progresso fica salvo neste aparelho.</p>
+    <p class="lead">São mais de 2.500 questões reais do ENEM com gabarito oficial, simulados cronometrados, nota estimada, revisão do que você errou e níveis que sobem com o seu esforço. Seu progresso fica salvo neste aparelho.</p>
     <form class="card stack" id="ob" style="margin-top:28px">
       <label class="field">Como quer ser chamado(a)?<input name="name" required maxlength="40" autocomplete="given-name" placeholder="Seu nome"></label>
       <div class="grid g2" style="grid-template-columns:1fr 1fr">
