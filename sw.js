@@ -1,4 +1,4 @@
-const V = 'cds-1';
+const V = 'cds-2';
 const SHELL = [
   './', 'manifest.webmanifest', 'assets/css/app.css', 'assets/favicon.svg', 'data/index.json',
   'assets/fonts/fraunces-italic.woff2',
@@ -17,6 +17,7 @@ const SHELL = [
   'assets/js/views/aula.js',
   'assets/js/views/caderno.js',
   'assets/js/views/conquistas.js',
+  'assets/js/views/cronograma.js',
   'assets/js/views/desempenho.js',
   'assets/js/views/mais.js',
   'assets/js/views/materia.js',

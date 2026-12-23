@@ -22,6 +22,7 @@ const routes = {
   redacao: () => import('./views/redacao.js'),
   aula: () => import('./views/aula.js'),
   mais: () => import('./views/mais.js'),
+  cronograma: () => import('./views/cronograma.js'),
 };
 
 let cleanup = null;

@@ -16,6 +16,7 @@ export default async function (el) {
     </a>
     <div class="menu-groups">
       <section><h2 class="meta">ESTUDO</h2><ul class="menu">
+        ${item('#/cronograma', 'Cronograma da semana')}
         ${item('#/revisao', 'Revisão', due ? plural(due, 'questão para hoje', 'questões para hoje') : 'em dia')}
         ${item('#/caderno', 'Caderno de erros')}
         ${item('#/redacao', 'Redação')}

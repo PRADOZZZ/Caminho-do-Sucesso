@@ -5,6 +5,8 @@ import { esc } from '../md.js';
 
 // Temas oficiais da redação do ENEM (aplicação regular)
 const TEMAS = [
+  [2026, 'A valorização do Sistema Único de Saúde (SUS) como direito universal'],
+  [2025, 'Perspectivas acerca do envelhecimento na sociedade brasileira'],
   [2024, 'Desafios para a valorização da herança africana no Brasil'],
   [2023, 'Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil'],
   [2022, 'Desafios para a valorização de comunidades e povos tradicionais no Brasil'],

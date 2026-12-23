@@ -105,7 +105,7 @@ export default async function (el) {
       </div>
     </section>
     <section class="card">
-      <h2 class="h2">Plano de hoje</h2>
+      <div class="between"><h2 class="h2">Plano de hoje</h2><a class="btn ghost sm" href="#/cronograma">Semana →</a></div>
       <p class="meta">${fmt(day(p).q)} questões hoje · +${fmt(day(p).xp)} XP</p>
       <ol class="todo">${plan.map(t => `<li><span class="chk ${t.done ? 'on' : ''}" aria-hidden="true"></span><a href="${t.href}">${t.t}</a><small class="meta">${t.s}</small></li>`).join('')}</ol>
       <a class="btn p" style="margin-top:16px" href="${plan[0].href}">${T.n ? 'Continuar estudando' : 'Fazer a primeira questão'}</a>
